@@ -22,9 +22,48 @@ Before starting, ensure you have:
 - At least one other dimension to connect to (survival, creative, etc.)
 - Basic building skills in Minecraft
 
-## 🏗️ Step 1: Create the Lobby Dimension
+## 🚀 Quick Start: Import Pre-built Lobby
 
-First, let's create a flat world perfect for building a custom lobby:
+The fastest way to get started is using our pre-built lobby dimension:
+
+```bash
+/wdn dimension import lobby_dimension.wdn
+```
+
+This command imports a complete lobby dimension with:
+
+- **Pre-built lobby structure** with spawn platform and navigation areas
+- **Pre-configured spawn point** in the optimal location
+- **Example information boards** and teleport zones
+- **Professional design** ready for customization
+
+**Expected output:**
+
+```
+Successfully imported dimension 'lobby' from lobby_dimension.wdn
+Dimension loaded and ready for use.
+```
+
+**⚠️ Important Note:**
+After importing, only the terrain and blocks are immediately available for testing. For full
+functionality including entities, NPCs, item frames, and other advanced features, a **complete
+server restart is required**. However, the hotloaded version is perfect for initial testing and
+exploring the layout.
+
+## 🔄 Testing the Imported Lobby
+
+Test your new lobby immediately after import:
+
+```bash
+/wdn teleport dimension lobby
+```
+
+You can explore the structure and test basic functionality right away, but remember that some
+features will only work after a server restart.
+
+## 🏗️ Alternative: Create Custom Lobby from Scratch
+
+If you prefer to build your own lobby from the ground up:
 
 ```bash
 /wdn dimension create lobby flat creative
@@ -70,9 +109,12 @@ You'll spawn on a flat grass world. Now let's build an impressive lobby!
 - **Include seating areas** where players can chat
 - **Make it memorable** - this is players' first impression!
 
-## 📍 Step 3: Set the Perfect Spawn Point
+## 📍 Step 3: Configure Spawn Point (Optional for Imported Lobby)
 
-Once your main lobby structure is complete:
+**Note:** If you imported the pre-built lobby, a spawn point is already configured optimally. You
+can skip this step or adjust it to your preference.
+
+For custom lobbies or spawn point adjustments:
 
 1. **Stand in the center** of your spawn platform
 2. **Face the main lobby area** (where you want players to look when they spawn)
@@ -103,15 +145,22 @@ For most lobby systems, adventure mode works best:
 - Maintains the lobby's appearance
 - Prevents griefing while allowing exploration
 
-## 🚪 Step 5: Create Navigation Areas
+## 🚪 Step 5: Customize Navigation Areas
 
-### Portal/Teleport Zones
+The imported lobby includes example navigation areas that you can customize:
 
-Create designated areas for different server sections:
+### Update Information Boards
 
-```bash
-# Create signs with teleport information
-```
+Replace the example signs with your server-specific information:
+
+- **Server rules**
+- **Staff contact information**
+- **Available worlds and their purposes**
+- **Special events or announcements**
+
+### Teleport Zones
+
+Modify the existing teleport signs or create new ones:
 
 **Example sign setup:**
 
@@ -127,15 +176,6 @@ Stand here and type:
 # Players automatically go to creative when they step on specific blocks
 # (This would require additional setup with auto-teleport rules)
 ```
-
-### Information Boards
-
-Add signs with server information:
-
-- **Server rules**
-- **Staff contact information**
-- **Available worlds and their purposes**
-- **Special events or announcements**
 
 ## 🤖 Step 6: Set Up Auto-Teleport Rules
 
@@ -366,4 +406,4 @@ Add interactive features to enhance player experience:
 - [Game Mode Management](Game-Mode-Management.md) - Optimize player experience
 
 Your lobby system is now complete and ready to welcome players to your multi-dimensional server!
-Remember to keep improving based on player feedback and server needs.
+Remember to keep improving based on player feedback and server needs!

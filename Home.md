@@ -25,53 +25,54 @@ It's designed specifically for Minecraft 1.21.1+ servers running on NeoForge, Fo
 
 ### Getting Started
 
-- [⚡ Quick Start Guide](Quick-Start.md)
-- [🔧 Configuration](Configuration.md)
+- [⚡ Quick Start Guide](Quick-Start)
+- [🔧 Configuration](Configuration)
 
 ### Core Features
 
-- [🌍 Dimension Management](Dimension-Management.md)
-- [🚀 Teleportation System](Teleportation-System.md)
-- [🏛️ Portal System](Portal-System.md)
-- [🤖 Auto-Teleport System](Auto-Teleport-System.md)
+- [🌍 Dimension Management](Dimension-Management)
+- [🚀 Teleportation System](Teleportation-System)
+- [🏛️ Portal System](Portal-System)
+- [🤖 Auto-Teleport System](Auto-Teleport-System)
 
 ### Commands Reference
 
-- [📋 All Commands Overview](Commands-Overview.md)
-- [🌍 Dimension Commands](Commands-Dimension.md)
-- [🚀 Teleport Commands](Commands-Teleport.md)
-- [🤖 Auto-Teleport Commands](Commands-Auto-Teleport.md)
-- [🏛️ Portal Commands](Commands-Portal.md)
-- [🔍 Debug Commands](Commands-Debug.md)
+- [📋 All Commands Overview](Commands-Overview)
+- [🌍 Dimension Commands](Commands-Dimension)
+- [🚀 Teleport Commands](Commands-Teleport)
+- [🤖 Auto-Teleport Commands](Commands-Auto-Teleport)
+- [🏛️ Portal Commands](Commands-Portal)
+- [🔍 Debug Commands](Commands-Debug)
 
 ### Advanced Topics
 
-- [📂 Import & Export](Import-Export.md)
-- [🎮 Game Mode Management](Game-Mode-Management.md)
-- [🐛 Troubleshooting](Troubleshooting.md)
+- [📂 Import & Export](Import-Export)
+- [🎮 Game Mode Management](Game-Mode-Management)
+- [🐛 Troubleshooting](Troubleshooting)
 
 ### Examples & Tutorials
 
-- [🏗️ Creating a Creative World](Examples-Creative-World.md)
-- [🏠 Building a Lobby System](Examples-Lobby-System.md)
-- [🎮 Minigame Dimension Setup](Examples-Minigame-Dimension.md)
+- [🏗️ Creating a Creative World](Examples-Creative-World)
+- [🏠 Building a Lobby System](Examples-Lobby-System)
+- [🎮 Creating a Minigame Dimension](Examples-Minigame-Dimension)
+- [🌊 Creating a Water Dimension](Examples-Water-Dimension)
 
 ## 🚀 Quick Links
 
 ### For New Users
 
-Start with the [Quick Start Guide](Quick-Start.md) to get up and running in minutes.
+Start with the [Quick Start Guide](Quick-Start) to get up and running in minutes.
 
 ### For Server Administrators
 
-Check out [Commands Overview](Commands-Overview.md) for all available commands and permissions.
+Check out [Commands Overview](Commands-Overview) for all available commands and permissions.
 
 ### For Builders
 
 Learn how to create amazing worlds with our [Examples & Tutorials](#examples--tutorials).
 
-**Need help?** Check the [Troubleshooting](Troubleshooting.md) guide or
-enable [Debug Commands](Commands-Debug.md) for detailed logging.
+**Need help?** Check the [Troubleshooting](Troubleshooting) guide or
+enable [Debug Commands](Commands-Debug) for detailed logging.
 
 ## 📦 Installation
 

@@ -8,7 +8,7 @@ All commands start with `/wdn dimension`.
 - **Level 2 (Moderator)** 🛡️: `list`, `info`
 - **Level 3 (Gamemaster)** ⚔️: `create`, `set`
 - **Level 4 (Admin)** 👑: `remove`, `import`
-- **Level 5 (Owner)** 👑: `export`
+- **Level 4 (Owner)** 👑: `export`
 
 ## 📝 Command Reference
 
@@ -20,21 +20,9 @@ All commands start with `/wdn dimension`.
 /wdn dimension list
 ```
 
-**Description**: Shows all available dimensions on the server, including vanilla and custom
-dimensions.
+**Description**: Shows all available dimensions on the server, including vanilla and custom dimensions.
 
 **Permission**: Level 2 (Moderator)
-
-**Example Output**:
-
-```
-Available dimensions:
-- minecraft:overworld (vanilla)
-- minecraft:nether (vanilla)
-- minecraft:the_end (vanilla)
-- creative (custom - void)
-- survival (custom - normal)
-```
 
 #### Get Dimension Information
 
@@ -45,18 +33,11 @@ Available dimensions:
 **Description**: Displays detailed information about a specific dimension.
 
 **Parameters**:
-
 - `<dimension_name>`: Name of the dimension to inspect
 
 **Permission**: Level 2 (Moderator)
 
-**Example**:
-
-```bash
-/wdn dimension info creative
-```
-
-### Dimension Creation Commands
+### Dimension Creation
 
 #### Create Basic Dimension
 
@@ -67,16 +48,9 @@ Available dimensions:
 **Description**: Creates a new dimension with default settings (void generation, survival mode).
 
 **Parameters**:
-
-- `<name>`: Unique name for the new dimension (lowercase, no spaces)
+- `<name>`: Unique name for the dimension (lowercase, numbers, underscore, hyphen only)
 
 **Permission**: Level 3 (Gamemaster)
-
-**Example**:
-
-```bash
-/wdn dimension create mydimension
-```
 
 #### Create Dimension with Type
 
@@ -84,60 +58,37 @@ Available dimensions:
 /wdn dimension create <name> <type>
 ```
 
-**Description**: Creates a new dimension with a specific world generation type.
+**Description**: Creates a new dimension with specified world generation type.
 
 **Parameters**:
-
-- `<name>`: Unique name for the new dimension
-- `<type>`: World generation type
-
-**Available Types**:
-
-- `void` - Empty world with just air
-- `flat` - Flat world generation (like superflat)
-- `normal` - Standard overworld terrain generation
-- `skyblock` - Skyblock-style generation
+- `<name>`: Unique name for the dimension
+- `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
 
 **Permission**: Level 3 (Gamemaster)
-
-**Example**:
-
-```bash
-/wdn dimension create creative void
-/wdn dimension create survival normal
-```
 
 #### Create Dimension with Type and Game Mode
 
 ```bash
-/wdn dimension create <name> <type> <gamemode>
+/wdn dimension create <name> <type> <gametype>
 ```
 
-**Description**: Creates a new dimension with specific world type and default game mode.
+**Description**: Creates a new dimension with specified world generation type and game mode.
 
 **Parameters**:
-
-- `<name>`: Unique name for the new dimension
-- `<type>`: World generation type (see above)
-- `<gamemode>`: Default game mode for the dimension
-
-**Available Game Modes**:
-
-- `survival` - Standard survival gameplay
-- `creative` - Creative building mode
-- `adventure` - Adventure mode (limited block interaction)
-- `spectator` - Spectator mode (fly through blocks)
+- `<name>`: Unique name for the dimension
+- `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
+- `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
 
 **Permission**: Level 3 (Gamemaster)
 
-**Example**:
-
+**Examples**:
 ```bash
 /wdn dimension create creative void creative
+/wdn dimension create survival normal survival
 /wdn dimension create minigames flat adventure
 ```
 
-### Dimension Configuration Commands
+### Dimension Management
 
 #### Set Spawn Point
 
@@ -145,67 +96,41 @@ Available dimensions:
 /wdn dimension set spawnpoint <dimension_name> <x> <y> <z>
 ```
 
-**Description**: Sets the spawn point for a specific dimension.
+**Description**: Sets the spawn point for a dimension to specific coordinates.
 
 **Parameters**:
-
-- `<dimension_name>`: Name of the dimension
-- `<x> <y> <z>`: Coordinates for the new spawn point
+- `<dimension_name>`: Target dimension name
+- `<x> <y> <z>`: Coordinates for the spawn point
 
 **Permission**: Level 3 (Gamemaster)
 
-**Example**:
-
+**Examples**:
 ```bash
-/wdn dimension set spawnpoint creative 0 64 0
+/wdn dimension set spawnpoint lobby 0 65 0
+/wdn dimension set spawnpoint creative 100 64 200
 ```
 
-#### Set Default Game Mode
+#### Set Game Type
 
 ```bash
-/wdn dimension set gametype <dimension_name> <gamemode>
+/wdn dimension set gametype <dimension_name> <gametype>
 ```
 
-**Description**: Changes the default game mode for a dimension.
+**Description**: Changes the game mode for a dimension.
 
 **Parameters**:
-
-- `<dimension_name>`: Name of the dimension
-- `<gamemode>`: New default game mode (survival, creative, adventure, spectator)
+- `<dimension_name>`: Target dimension name
+- `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
 
 **Permission**: Level 3 (Gamemaster)
 
-**Example**:
-
+**Examples**:
 ```bash
 /wdn dimension set gametype creative creative
-/wdn dimension set gametype survival survival
+/wdn dimension set gametype minigames adventure
 ```
 
-### Advanced Management Commands
-
-#### Remove Dimension
-
-```bash
-/wdn dimension remove <dimension_name>
-```
-
-**Description**: ⚠️ **Permanently removes a dimension and all its data!** This action cannot be
-undone.
-
-**Parameters**:
-
-- `<dimension_name>`: Name of the dimension to remove
-
-**Permission**: Level 4 (Admin)
-
-**Warning**: This will delete all player builds and data in the dimension!
-
-**Example**:
-
-```bash
-/wdn dimension remove olddimension
-```
+### Import/Export Operations
 
 #### Export Dimension
 
@@ -213,90 +138,129 @@ undone.
 /wdn dimension export <dimension>
 ```
 
-**Description**: Exports a dimension to a file for backup or transfer.
+**Description**: Exports a dimension to a .wdn file for backup or sharing.
 
 **Parameters**:
+- `<dimension>`: Dimension to export (supports vanilla dimensions like `minecraft:overworld`)
 
-- `<dimension>`: Dimension to export (can be vanilla or custom)
-
-**Permission**: Level 5 (Owner)
+**Permission**: Level 4 (Owner)
 
 **Examples**:
-
 ```bash
 /wdn dimension export creative
 /wdn dimension export minecraft:overworld
+/wdn dimension export minecraft:nether
 ```
 
 #### Import Dimension
 
 ```bash
-# Import with original name
-/wdn dimension import <filename>
-
-# Import with new name
-/wdn dimension import <filename> <new_name>
-
-# Import with new name and type
-/wdn dimension import <filename> <new_name> <type>
+/wdn dimension import <file>
 ```
 
-**Description**: Imports a previously exported dimension file.
+**Description**: Imports a dimension from a .wdn file using the original name.
 
 **Parameters**:
+- `<file>`: Name of the .wdn file in the exports directory
 
-- `<filename>`: Name of the export file (without .wdn extension)
-- `<new_name>`: (Optional) New name for the imported dimension
-- `<type>`: (Optional) Override the world generation type
+**Permission**: Level 4 (Admin)
+
+#### Import Dimension with Custom Name
+
+```bash
+/wdn dimension import <file> <name>
+```
+
+**Description**: Imports a dimension from a .wdn file with a new name.
+
+**Parameters**:
+- `<file>`: Name of the .wdn file in the exports directory
+- `<name>`: New name for the imported dimension
+
+**Permission**: Level 4 (Admin)
+
+#### Import Dimension with Custom Name and Type
+
+```bash
+/wdn dimension import <file> <name> <type>
+```
+
+**Description**: Imports a dimension with a new name and different generation type.
+
+**Parameters**:
+- `<file>`: Name of the .wdn file in the exports directory
+- `<name>`: New name for the imported dimension
+- `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
 
 **Permission**: Level 4 (Admin)
 
 **Examples**:
-
 ```bash
-/wdn dimension import backup_creative_2025-01-15
-/wdn dimension import backup_world newworld
-/wdn dimension import old_survival newsurv normal
+/wdn dimension import lobby_backup.wdn
+/wdn dimension import creative_template.wdn my_creative
+/wdn dimension import minigames_backup.wdn tournament_arena flat
 ```
 
-## 💡 Tips & Best Practices
+### Dimension Removal
 
-### Naming Conventions
+#### Remove Dimension
 
-- Use lowercase letters only
-- No spaces (use underscores instead)
-- Keep names short but descriptive
-- Examples: `creative`, `minigames`, `survival_world`
+```bash
+/wdn dimension remove <dimension_name>
+```
 
-### World Types Guide
+**Description**: Permanently removes a custom dimension. **This action cannot be undone!**
 
-- **Void**: Perfect for creative building, custom structures, minigames
-- **Flat**: Ideal for building projects, events, showcases
-- **Normal**: Standard survival experience with natural terrain
-- **Skyblock**: Challenge survival mode with limited resources
+**Parameters**:
+- `<dimension_name>`: Name of the dimension to remove
 
-### Safety Considerations
+**Permission**: Level 4 (Admin)
 
-- Always export important dimensions before making changes
-- Test new dimensions before inviting players
-- Use descriptive names to avoid confusion
-- Set appropriate spawn points before opening to players
+**⚠️ Warning**: Always export dimensions before removing them for backup purposes.
 
-## 🚨 Common Issues
+## 💡 Usage Examples
 
-**"Dimension already exists"**
+### Basic Server Setup
 
-- Choose a different name or remove the existing dimension first
+```bash
+# Create main worlds
+/wdn dimension create lobby flat adventure
+/wdn dimension create creative void creative
+/wdn dimension create survival normal survival
 
-**"Invalid dimension type"**
+# Set spawn points
+/wdn dimension set spawnpoint lobby 0 65 0
+/wdn dimension set spawnpoint creative 0 64 0
 
-- Use only: void, flat, normal, skyblock
+# Check dimension info
+/wdn dimension info lobby
+```
 
-**"Permission denied"**
+### Import/Export Workflow
 
-- Check your permission level with your server administrator
+```bash
+# Export for backup
+/wdn dimension export creative
+/wdn dimension export lobby
 
-**"Failed to create dimension"**
+# Import pre-built dimension
+/wdn dimension import lobby_dimension.wdn
+/wdn dimension import fishing_dimension.wdn water_world
 
-- Check server logs for detailed error messages
-- Ensure sufficient disk space and memory
+# Import with modifications
+/wdn dimension import template.wdn my_world flat
+```
+
+## ⚠️ Important Notes
+
+- **Naming rules**: Use only lowercase letters, numbers, underscore, and hyphen
+- **Unique names**: Each dimension must have a unique name
+- **Export location**: Files are saved in `world/exports/` directory
+- **Server restart**: Import operations may require server restart for full functionality
+- **Backup first**: Always export before making major changes or removing dimensions
+
+## 🔗 Related Commands
+
+- [Teleport Commands](Commands-Teleport.md) - Moving between dimensions
+- [Auto-Teleport Commands](Commands-Auto-Teleport.md) - Automated dimension switching
+- [Import & Export Guide](Import-Export.md) - Detailed backup procedures

@@ -173,14 +173,12 @@ Different commands require different permission levels:
 - Ensure you have gamemaster permissions (level 3+)
 - Check if dimension name already exists
 
-## 🎉 What's Next?
+## 🔄 Next Steps
 
-Now that you know the basics:
-
-1. 📚 Learn more about [🌍 Dimension Management](Dimension-Management.md)
-2. 🔧 Explore [📂 Import & Export](Import-Export.md) for existing worlds
-3. 🤖 Set up advanced [🤖 Auto-Teleport System](Auto-Teleport-System.md)
-4. 🏛️ Create [🏛️ Portal System](Portal-System.md) for seamless travel
+1. 📚 Learn more about [🌍 Dimension Management](Dimension-Management)
+2. 🔧 Explore [📂 Import & Export](Import-Export) for existing worlds
+3. 🤖 Set up advanced [🤖 Auto-Teleport System](Auto-Teleport-System)
+4. 🏛️ Create [🏛️ Portal System](Portal-System) for seamless travel
 
 ---
 

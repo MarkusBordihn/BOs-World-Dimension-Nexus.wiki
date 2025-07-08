@@ -323,12 +323,12 @@ Click sign below to travel
 - **Create immersive environments** around portals
 - **Include information boards** and navigation aids
 
-## 🔗 Related Documentation
+## 🔗 Related Guides
 
-- [🌍 Dimension Management](Dimension-Management.md) - Creating portal destinations
-- [🚀 Teleportation System](Teleportation-System.md) - Current teleportation features
-- [🏠 Building a Lobby System](Examples-Lobby-System.md) - Portal hub design ideas
-- [📋 Commands Overview](Commands-Overview.md) - Current available commands
+- [🌍 Dimension Management](Dimension-Management) - Creating portal destinations
+- [🚀 Teleportation System](Teleportation-System) - Current teleportation features
+- [🏠 Building a Lobby System](Examples-Lobby-System) - Portal hub design ideas
+- [📋 Commands Overview](Commands-Overview) - Current available commands
 
 ---
 

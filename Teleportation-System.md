@@ -274,11 +274,11 @@ For developers:
 - **Event handling**
 - **Custom safety checks**
 
-## 🔗 Related Documentation
+## 🔗 Related Guides
 
-- [🌍 Dimension Management](Dimension-Management.md) - Creating and managing destinations
-- [🤖 Auto-Teleport System](Auto-Teleport-System.md) - Automated teleportation rules
-- [🏛️ Portal System](Portal-System.md) - Physical teleportation methods
+- [🌍 Dimension Management](Dimension-Management) - Creating and managing destinations
+- [🤖 Auto-Teleport System](Auto-Teleport-System) - Automated teleportation rules
+- [🏛️ Portal System](Portal-System) - Physical teleportation methods
 - [🔐 Permissions](Permissions.md) - Access control and security
 
 ---
