@@ -1,6 +1,7 @@
 # 🎮 Example: Creating a Minigame Dimension
 
-This tutorial will guide you through creating a dedicated dimension for hosting minigames and events on your server.
+This tutorial will guide you through creating a dedicated dimension for hosting minigames and events
+on your server.
 
 ## 🎯 What We'll Build
 
@@ -25,7 +26,8 @@ Create a flat world perfect for building custom arenas:
 /wdn dimension create minigames flat adventure
 ```
 
-This creates a dimension with flat generation and adventure mode to prevent block breaking during games.
+This creates a dimension with flat generation and adventure mode to prevent block breaking during
+games.
 
 ## 🚀 Step 2: Design the Layout
 
@@ -69,21 +71,25 @@ Build a central hub with:
 ## 🏟️ Step 4: Create Game Arenas
 
 ### PvP Arena
+
 - **Size**: 20x20 enclosed area
 - **Features**: Equipment chests, spectator platforms
 - **Walls**: 4 blocks high to prevent escaping
 
 ### Parkour Course
+
 - **Elements**: Various jump types, checkpoints every 20-30 blocks
 - **Safety**: Water/slime blocks below for failed jumps
 - **Clear start/finish**: Obvious beginning and end points
 
 ### Spleef Arena
+
 - **Size**: 15x15 playing field
 - **Layers**: 3-4 layers of breakable blocks (snow/dirt)
 - **Tools**: Shovel dispensers at spawn points
 
 ### Build Battle Area
+
 - **Plots**: Individual 16x16 building areas
 - **Materials**: Chests with building blocks
 - **Judging**: Central viewing platform
@@ -184,17 +190,20 @@ For different game phases:
 
 ### Rotation Events
 
-Set up automated rotation between different game types using auto-teleport rules and scheduled commands.
+Set up automated rotation between different game types using auto-teleport rules and scheduled
+commands.
 
 ## 🎯 Success Tips
 
 ### Arena Design
+
 - **Keep it simple** - Easy to understand rules
 - **Clear boundaries** - Obvious play areas
 - **Spectator areas** - Safe viewing zones
 - **Quick resets** - Minimize downtime between rounds
 
 ### Event Management
+
 - **Test thoroughly** before hosting events
 - **Have backup plans** for technical issues
 - **Clear communication** of rules and objectives

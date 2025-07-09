@@ -1,6 +1,7 @@
 # 🌊 Example: Creating a Water Dimension
 
-This tutorial will guide you through setting up a beautiful water dimension perfect for fishing, underwater exploration, and aquatic adventures.
+This tutorial will guide you through setting up a beautiful water dimension perfect for fishing,
+underwater exploration, and aquatic adventures.
 
 ## 🎯 What We'll Build
 
@@ -32,7 +33,9 @@ This imports a complete water dimension featuring:
 - **Beautiful coral reefs** and underwater landscapes
 
 **⚠️ Important Note:**
-After importing, terrain and basic structures are immediately available for testing. However, for full functionality including fish spawning, underwater mobs, and coral animations, a **complete server restart is required**. The hotloaded version is perfect for initial exploration.
+After importing, terrain and basic structures are immediately available for testing. However, for
+full functionality including fish spawning, underwater mobs, and coral animations, a **complete
+server restart is required**. The hotloaded version is perfect for initial exploration.
 
 ## 🔄 Testing the Water Dimension
 
@@ -43,6 +46,7 @@ Test your new water dimension immediately:
 ```
 
 You'll spawn on a safe platform above water where you can:
+
 - **Dive down** to explore underwater structures
 - **Test fishing mechanics** in different areas
 - **Check spawn point positioning** for optimal experience
@@ -56,13 +60,15 @@ For water dimensions, survival mode works best:
 ```
 
 **Why survival mode?**
+
 - Realistic underwater mechanics with oxygen management
 - Authentic fishing gameplay
 - Resource gathering from ocean monuments
 
 ## 📍 Spawn Point Configuration (Optional)
 
-**Note:** The imported fishing dimension already has an optimally placed spawn point. You can adjust it if needed:
+**Note:** The imported fishing dimension already has an optimally placed spawn point. You can adjust
+it if needed:
 
 ```bash
 /wdn dimension set spawnpoint fishing ~ ~ ~
@@ -71,19 +77,23 @@ For water dimensions, survival mode works best:
 ## 🐟 Key Features
 
 ### Prime Fishing Locations
+
 - **Deep ocean zones** for rare fish and treasure
 - **Coral reef areas** for tropical fish varieties
 - **River systems** for freshwater fishing
 - **Underwater caves** for unique catches
 
 ### Safety Features
+
 - **Air pocket chambers** for underwater breathing
 - **Safe diving platforms** at various depths
 - **Emergency exit routes** to surface areas
 - **Respawn-friendly spawn point** above water level
 
 ### After Server Restart
+
 Once fully restarted, enjoy:
+
 - **Diverse fish spawning** in appropriate biomes
 - **Guardian and elder guardian** encounters
 - **Dolphin interactions** and assistance
@@ -99,6 +109,7 @@ Expand the water dimension with additional features:
 ```
 
 **Recommended additions:**
+
 - **Floating islands** with unique fishing spots
 - **Underwater glass tunnels** for safe exploration
 - **Deep sea research stations**
@@ -119,6 +130,7 @@ Connect your water dimension to your server ecosystem:
 ## 🏊 Essential Preparations
 
 Before exploring the water dimension:
+
 - **Bring underwater breathing gear** (helmets with Respiration)
 - **Aqua Affinity tools** for underwater mining
 - **Boats** for surface transportation
@@ -127,12 +139,15 @@ Before exploring the water dimension:
 ## 🎣 Fishing Tournament Setup
 
 ### Tournament Areas
+
 The dimension includes designated tournament zones:
+
 - **Competition platforms** for organized events
 - **Judging areas** for catch evaluation
 - **Spectator zones** for watching tournaments
 
 ### Event Management
+
 ```bash
 # Set up tournament-specific rules
 /wdn dimension set gametype fishing adventure
@@ -146,12 +161,14 @@ The dimension includes designated tournament zones:
 ## 📋 Testing Checklist
 
 ### Essential Tests
+
 - [ ] **Spawn point functions correctly** above water
 - [ ] **Players can safely dive** and return to surface
 - [ ] **Underwater structures are accessible**
 - [ ] **Fishing mechanics work** in different areas
 
 ### Post-Restart Tests
+
 - [ ] **Fish spawn correctly** in appropriate areas
 - [ ] **Marine mobs appear** as expected
 - [ ] **Coral reefs are active** with movement and color

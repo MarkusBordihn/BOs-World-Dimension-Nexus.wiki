@@ -5,6 +5,7 @@ The Import & Export system allows you to backup, share, and migrate dimensions b
 ## 🎯 Overview
 
 The Import & Export feature lets you:
+
 - **Backup dimensions** before making major changes
 - **Share worlds** between different servers
 - **Create dimension templates** for repeated use
@@ -49,7 +50,8 @@ The Import & Export feature lets you:
 3. **Data loading** - Applies world data and settings
 4. **Confirmation** - Reports success or errors
 
-**⚠️ Important:** After import, a server restart is required for full functionality (entities, NPCs, etc.). Basic terrain is available immediately for testing.
+**⚠️ Important:** After import, a server restart is required for full functionality (entities, NPCs,
+etc.). Basic terrain is available immediately for testing.
 
 ## 🔄 Common Use Cases
 
@@ -130,16 +132,19 @@ world/exports/
 ### Common Issues
 
 **Import fails:**
+
 - Check file exists in correct directory
 - Verify file isn't corrupted
 - Ensure sufficient disk space
 
 **Missing features after import:**
+
 - Restart server for full functionality
 - Check mod compatibility
 - Verify all required mods are installed
 
 **Large file sizes:**
+
 - Consider cleaning up unnecessary structures
 - Remove unused chunks before export
 - Use world optimization tools if available

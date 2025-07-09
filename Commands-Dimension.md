@@ -20,7 +20,8 @@ All commands start with `/wdn dimension`.
 /wdn dimension list
 ```
 
-**Description**: Shows all available dimensions on the server, including vanilla and custom dimensions.
+**Description**: Shows all available dimensions on the server, including vanilla and custom
+dimensions.
 
 **Permission**: Level 2 (Moderator)
 
@@ -33,6 +34,7 @@ All commands start with `/wdn dimension`.
 **Description**: Displays detailed information about a specific dimension.
 
 **Parameters**:
+
 - `<dimension_name>`: Name of the dimension to inspect
 
 **Permission**: Level 2 (Moderator)
@@ -48,6 +50,7 @@ All commands start with `/wdn dimension`.
 **Description**: Creates a new dimension with default settings (void generation, survival mode).
 
 **Parameters**:
+
 - `<name>`: Unique name for the dimension (lowercase, numbers, underscore, hyphen only)
 
 **Permission**: Level 3 (Gamemaster)
@@ -61,6 +64,7 @@ All commands start with `/wdn dimension`.
 **Description**: Creates a new dimension with specified world generation type.
 
 **Parameters**:
+
 - `<name>`: Unique name for the dimension
 - `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
 
@@ -75,6 +79,7 @@ All commands start with `/wdn dimension`.
 **Description**: Creates a new dimension with specified world generation type and game mode.
 
 **Parameters**:
+
 - `<name>`: Unique name for the dimension
 - `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
 - `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
@@ -82,6 +87,7 @@ All commands start with `/wdn dimension`.
 **Permission**: Level 3 (Gamemaster)
 
 **Examples**:
+
 ```bash
 /wdn dimension create creative void creative
 /wdn dimension create survival normal survival
@@ -99,12 +105,14 @@ All commands start with `/wdn dimension`.
 **Description**: Sets the spawn point for a dimension to specific coordinates.
 
 **Parameters**:
+
 - `<dimension_name>`: Target dimension name
 - `<x> <y> <z>`: Coordinates for the spawn point
 
 **Permission**: Level 3 (Gamemaster)
 
 **Examples**:
+
 ```bash
 /wdn dimension set spawnpoint lobby 0 65 0
 /wdn dimension set spawnpoint creative 100 64 200
@@ -119,12 +127,14 @@ All commands start with `/wdn dimension`.
 **Description**: Changes the game mode for a dimension.
 
 **Parameters**:
+
 - `<dimension_name>`: Target dimension name
 - `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
 
 **Permission**: Level 3 (Gamemaster)
 
 **Examples**:
+
 ```bash
 /wdn dimension set gametype creative creative
 /wdn dimension set gametype minigames adventure
@@ -141,11 +151,13 @@ All commands start with `/wdn dimension`.
 **Description**: Exports a dimension to a .wdn file for backup or sharing.
 
 **Parameters**:
+
 - `<dimension>`: Dimension to export (supports vanilla dimensions like `minecraft:overworld`)
 
 **Permission**: Level 4 (Owner)
 
 **Examples**:
+
 ```bash
 /wdn dimension export creative
 /wdn dimension export minecraft:overworld
@@ -161,6 +173,7 @@ All commands start with `/wdn dimension`.
 **Description**: Imports a dimension from a .wdn file using the original name.
 
 **Parameters**:
+
 - `<file>`: Name of the .wdn file in the exports directory
 
 **Permission**: Level 4 (Admin)
@@ -174,6 +187,7 @@ All commands start with `/wdn dimension`.
 **Description**: Imports a dimension from a .wdn file with a new name.
 
 **Parameters**:
+
 - `<file>`: Name of the .wdn file in the exports directory
 - `<name>`: New name for the imported dimension
 
@@ -188,6 +202,7 @@ All commands start with `/wdn dimension`.
 **Description**: Imports a dimension with a new name and different generation type.
 
 **Parameters**:
+
 - `<file>`: Name of the .wdn file in the exports directory
 - `<name>`: New name for the imported dimension
 - `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
@@ -195,6 +210,7 @@ All commands start with `/wdn dimension`.
 **Permission**: Level 4 (Admin)
 
 **Examples**:
+
 ```bash
 /wdn dimension import lobby_backup.wdn
 /wdn dimension import creative_template.wdn my_creative
@@ -212,6 +228,7 @@ All commands start with `/wdn dimension`.
 **Description**: Permanently removes a custom dimension. **This action cannot be undone!**
 
 **Parameters**:
+
 - `<dimension_name>`: Name of the dimension to remove
 
 **Permission**: Level 4 (Admin)

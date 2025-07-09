@@ -27,6 +27,7 @@ The mod creates configuration files in the `config/worlddimensionnexus/` directo
 ```
 
 **Options:**
+
 - `defaultGameMode` - survival, creative, adventure, spectator
 - `defaultWorldType` - void, flat, normal, skyblock
 - `maxDimensions` - Maximum custom dimensions (1-100)
@@ -46,6 +47,7 @@ The mod creates configuration files in the `config/worlddimensionnexus/` directo
 ```
 
 **Key Features:**
+
 - **Cooldowns** - Different delays by permission level
 - **Safety Checks** - Prevent void/suffocation teleports
 - **Search Radius** - Distance to find safe landing spots
@@ -82,6 +84,7 @@ The mod creates configuration files in the `config/worlddimensionnexus/` directo
 ## 🎯 Common Server Configurations
 
 ### High-Traffic Server
+
 ```json
 {
   "playerCooldown": 10,
@@ -91,6 +94,7 @@ The mod creates configuration files in the `config/worlddimensionnexus/` directo
 ```
 
 ### Creative Building Server
+
 ```json
 {
   "defaultGameMode": "creative",
@@ -101,6 +105,7 @@ The mod creates configuration files in the `config/worlddimensionnexus/` directo
 ```
 
 ### Minigame Server
+
 ```json
 {
   "defaultGameMode": "adventure",
@@ -130,4 +135,5 @@ The mod validates configuration on startup and replaces invalid values with defa
 - **Mod Integration** - Compatibility settings for other mods
 - **Performance Tuning** - Memory and cache optimization
 
-For detailed configuration examples and troubleshooting, see the [Troubleshooting](Troubleshooting.md) guide.
+For detailed configuration examples and troubleshooting, see
+the [Troubleshooting](Troubleshooting.md) guide.

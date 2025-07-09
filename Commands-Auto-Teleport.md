@@ -18,13 +18,16 @@ commands start with `/wdn autoteleport`.
 /wdn autoteleport add <trigger> <dimension>
 ```
 
-**Description**: Creates an auto-teleport rule that sends players to the spawn point of a dimension when the trigger occurs.
+**Description**: Creates an auto-teleport rule that sends players to the spawn point of a dimension
+when the trigger occurs.
 
 **Parameters**:
+
 - `<trigger>`: When the teleportation should happen (see trigger types below)
 - `<dimension>`: Target dimension name
 
 **Examples**:
+
 ```bash
 /wdn autoteleport add on_death lobby
 /wdn autoteleport add on_first_join spawn
@@ -37,14 +40,17 @@ commands start with `/wdn autoteleport`.
 /wdn autoteleport add <trigger> <dimension> <x> <y> <z>
 ```
 
-**Description**: Creates an auto-teleport rule that sends players to specific coordinates when the trigger occurs.
+**Description**: Creates an auto-teleport rule that sends players to specific coordinates when the
+trigger occurs.
 
 **Parameters**:
+
 - `<trigger>`: When the teleportation should happen
 - `<dimension>`: Target dimension name
 - `<x> <y> <z>`: Exact coordinates to teleport to
 
 **Examples**:
+
 ```bash
 /wdn autoteleport add on_death lobby 0 65 0
 /wdn autoteleport add on_first_join creative 100 64 200
@@ -61,6 +67,7 @@ commands start with `/wdn autoteleport`.
 **Description**: Removes an existing auto-teleport rule for the specified trigger.
 
 **Examples**:
+
 ```bash
 /wdn autoteleport remove on_death
 /wdn autoteleport remove on_first_join
@@ -93,6 +100,7 @@ commands start with `/wdn autoteleport`.
 **Description**: Updates the teleport position for an existing auto-teleport rule.
 
 **Examples**:
+
 ```bash
 /wdn autoteleport set position on_death 0 70 0
 /wdn autoteleport set position on_first_join 50 64 -100
@@ -107,9 +115,11 @@ commands start with `/wdn autoteleport`.
 **Description**: Sets a countdown delay (0-60 seconds) before the auto-teleport triggers.
 
 **Parameters**:
+
 - `<seconds>`: Delay in seconds (0-60)
 
 **Examples**:
+
 ```bash
 /wdn autoteleport set countdown on_death 5
 /wdn autoteleport set countdown on_first_join 3
@@ -121,9 +131,11 @@ commands start with `/wdn autoteleport`.
 /wdn autoteleport set movement_detection <trigger> <true|false>
 ```
 
-**Description**: Enables or disables movement detection for the trigger. When enabled, player movement can cancel the teleport countdown.
+**Description**: Enables or disables movement detection for the trigger. When enabled, player
+movement can cancel the teleport countdown.
 
 **Examples**:
+
 ```bash
 /wdn autoteleport set movement_detection on_death true
 /wdn autoteleport set movement_detection on_first_join false

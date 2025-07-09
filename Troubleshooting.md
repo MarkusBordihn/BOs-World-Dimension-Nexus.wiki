@@ -9,6 +9,7 @@ This guide helps you solve common issues with World Dimension Nexus.
 **❌ Problem**: `/wdn` command not recognized
 
 **✅ Solutions**:
+
 - **Check mod installation** - Verify mod file is in `mods` folder
 - **Check server logs** - Look for loading errors during startup
 - **Verify mod version** - Ensure Minecraft/NeoForge compatibility
@@ -19,11 +20,12 @@ This guide helps you solve common issues with World Dimension Nexus.
 **❌ Problem**: "You don't have permission" messages
 
 **✅ Solutions**:
+
 - **Grant operator status**: `/op <username>`
 - **Check permission levels**:
-  - Level 2: Teleportation and info
-  - Level 3: Dimension creation
-  - Level 4: Advanced features and removal
+    - Level 2: Teleportation and info
+    - Level 3: Dimension creation
+    - Level 4: Advanced features and removal
 - **Permission plugins** - Check for conflicts with other mods
 
 ### Dimension Creation Failures
@@ -31,6 +33,7 @@ This guide helps you solve common issues with World Dimension Nexus.
 **❌ Problem**: Dimension creation fails
 
 **✅ Solutions**:
+
 - **Check naming rules** - Use lowercase letters, numbers, underscore, hyphen only
 - **Verify uniqueness** - Dimension names must be unique
 - **Check disk space** - Ensure sufficient storage available
@@ -41,6 +44,7 @@ This guide helps you solve common issues with World Dimension Nexus.
 **❌ Problem**: Players can't teleport or get stuck
 
 **✅ Solutions**:
+
 - **Check spawn points** - Ensure valid spawn locations set
 - **Safety checks** - Verify teleport destination is safe
 - **Cooldown issues** - Wait for cooldown period to expire
@@ -51,6 +55,7 @@ This guide helps you solve common issues with World Dimension Nexus.
 **❌ Problem**: Import fails or export doesn't work
 
 **✅ Solutions**:
+
 - **File location** - Ensure files are in `world/exports/` directory
 - **File format** - Use only `.wdn` files for import
 - **File corruption** - Verify file integrity and size
@@ -95,6 +100,7 @@ Common log entries to look for:
 **Symptoms**: Slow teleportation, delayed dimension loading
 
 **Solutions**:
+
 - **Reduce max dimensions** in configuration
 - **Enable dimension unloading** for unused worlds
 - **Increase server memory** allocation
@@ -105,6 +111,7 @@ Common log entries to look for:
 **Symptoms**: OutOfMemory errors, server crashes
 
 **Solutions**:
+
 - **Increase heap size**: `-Xmx4G` or higher
 - **Enable garbage collection** optimization
 - **Limit concurrent operations**
@@ -122,7 +129,8 @@ Common log entries to look for:
 /wdn debug log false
 ```
 
-**Note:** Debug information is written to the server's debug.log file. Check the server logs directory for detailed output.
+**Note:** Debug information is written to the server's debug.log file. Check the server logs
+directory for detailed output.
 
 ### Check Available Commands
 
