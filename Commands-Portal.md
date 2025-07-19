@@ -1,363 +1,429 @@
-# 🚪 Portal Commands
+# 🌀 Portal Commands
 
-This page provides a complete reference for all portal commands in World Dimension Nexus. All
-commands start with `/wdn portal`.
+This page explains all portal-related commands in World Dimension Nexus. The guide is written for everyone, including young players and people new to Minecraft servers.
 
 ## 🔐 Permission Requirements
 
-- **Level 0 (All Players)** 🌟: Portal information and listing commands
-- **Level 2 (Moderator)** 🛡️: Portal creation, linking, and management commands
+- **Level 0 (Everyone)** 👤: View portal information and list portals
+- **Level 2 (Moderator)** 🛡️: Create, modify, link, and remove portals
 
 ## 📝 Command Reference
 
-### Portal Information
-
-#### List All Portals
+### List All Portals
 
 ```bash
 /wdn portal list
 ```
 
-**Description**: Lists all portals on the server across all dimensions.
+**What it does:**
+- Shows all portals on the server with their IDs and locations
 
-**Permission**: Level 0 (All Players)
-
-**Examples**:
-
+**Examples:**
 ```bash
+# List all portals on the server
 /wdn portal list
 ```
 
-**What happens**:
-
-- Shows a list of all portals with their UUIDs, names, and locations
-- Displays portal type and current status
-- Shows target information if portals are linked
-
-#### List Portals in Dimension
+### List Portals in Dimension
 
 ```bash
 /wdn portal list <dimension>
 ```
 
-**Description**: Lists all portals in a specific dimension.
+**What it does:**
+- Shows all portals in a specific dimension
 
-**Parameters**:
-
-- `<dimension>`: Name of the dimension to list portals from
-
-**Permission**: Level 0 (All Players)
-
-**Examples**:
-
+**Examples:**
 ```bash
+# List all portals in the lobby dimension
+/wdn portal list world_dimension_nexus:lobby_dimension
+
+# List all portals in the creative dimension
+/wdn portal list world_dimension_nexus:creative_dimension
+
+# List all portals in the overworld
 /wdn portal list minecraft:overworld
-/wdn portal list creative
-/wdn portal list lobby
 ```
 
-#### Portal Information
+### Get Portal Information
 
 ```bash
-/wdn portal info <position>
+/wdn portal info <x> <y> <z>
 ```
 
-**Description**: Shows detailed information about a portal at the specified position.
+**What it does:**
+- Shows detailed information about a portal at specific coordinates
 
-**Parameters**:
-
-- `<position>`: Block coordinates of the portal (x y z)
-
-**Permission**: Level 0 (All Players)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn portal info 100 64 200
-/wdn portal info ~ ~ ~
+# Get info about a portal at coordinates 0, 64, 0
+/wdn portal info 0 64 0
+
+# Get info about a portal at coordinates 100, 70, -50
+/wdn portal info 100 70 -50
 ```
 
-**What happens**:
-
-- Displays portal UUID, name, and type
-- Shows portal position and dimension
-- Lists target information if linked
-- Shows frame color and other properties
-
-### Portal Creation
-
-#### Create Typed Portal
+### Create a Portal
 
 ```bash
 /wdn portal create <portal_type> <frame_color>
-/wdn portal create <portal_type> <frame_color> <position>
-/wdn portal create <portal_type> <frame_color> <position> <name>
+/wdn portal create <portal_type> <frame_color> <x> <y> <z>
+/wdn portal create <portal_type> <frame_color> <x> <y> <z> <name>
 ```
 
-**Description**: Creates a new portal of the specified type at your location or a specified
-position.
+**What it does:**
+- Creates a new portal at your current location or specified coordinates
 
-**Parameters**:
+**Portal Types:**
+- **`player`** - Standard player portal for personal use
+- **`world`** - World portal for connecting dimensions
+- **`unbound`** - Unbound portal that can be linked later
+- **`event`** - Event portal (requires moderator permissions)
 
-- `<portal_type>`: Type of portal to create (e.g., "standard", "event", "nether")
-- `<frame_color>`: Color of the portal frame (e.g., "blue", "red", "green")
-- `<position>`: Optional block coordinates where to create the portal
-- `<name>`: Optional custom name for the portal
+**Frame Colors:**
+- `white`, `orange`, `magenta`, `light_blue`, `yellow`, `lime`, `pink`, `gray`
+- `light_gray`, `cyan`, `purple`, `blue`, `brown`, `green`, `red`, `black`
 
-**Permission**: Level 2 (Moderator)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn portal create standard blue
-/wdn portal create event red 100 64 200
-/wdn portal create standard green 50 70 150 "Spawn Portal"
+# Create a player portal with blue frame at your location
+/wdn portal create player blue
+
+# Create a world portal with purple frame at specific coordinates
+/wdn portal create world purple 0 64 0
+
+# Create a named event portal with red frame
+/wdn portal create event red 100 65 200 "Tournament Portal"
+
+# Create an unbound portal with white frame (can be linked later)
+/wdn portal create unbound white
 ```
 
-**What happens**:
-
-- Creates a physical portal structure at the specified location
-- Portal faces the direction you're looking (if created at your position)
-- Portal is automatically registered in the portal management system
-- Returns the portal's UUID for future reference
-
-### Portal Management
-
-#### Link Portals
+### Link Portals
 
 ```bash
 /wdn portal link <portal_uuid> <target_uuid>
 ```
 
-**Description**: Links two portals together for bidirectional teleportation.
+**What it does:**
+- Links two portals together so players can travel between them
 
-**Parameters**:
-
-- `<portal_uuid>`: UUID of the first portal
-- `<target_uuid>`: UUID of the target portal
-
-**Permission**: Level 2 (Moderator)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn portal link 12345678-1234-1234-1234-123456789abc 87654321-4321-4321-4321-cba987654321
+# Link two portals using their UUIDs (get UUIDs from portal info)
+/wdn portal link abc12345-def6-7890-abcd-ef1234567890 fed09876-cba5-4321-fedc-ba0987654321
 ```
 
-**What happens**:
-
-- Creates a bidirectional link between the two portals
-- Players entering either portal will be teleported to the other
-- Both portals must exist and be functional
-- Existing links are replaced
-
-#### Unlink Portal
+### Unlink Portal
 
 ```bash
-/wdn portal unlink <position>
+/wdn portal unlink <x> <y> <z>
 ```
 
-**Description**: Removes the link from a portal at the specified position.
+**What it does:**
+- Removes all links from a portal at the specified coordinates
 
-**Parameters**:
+**Examples:**
+```bash
+# Unlink a portal at coordinates 0, 64, 0
+/wdn portal unlink 0 64 0
 
-- `<position>`: Block coordinates of the portal to unlink
+# Unlink a portal at coordinates 100, 70, -50
+/wdn portal unlink 100 70 -50
+```
 
-**Permission**: Level 2 (Moderator)
-
-**Examples**:
+### Remove a Portal
 
 ```bash
-/wdn portal unlink 100 64 200
-/wdn portal unlink ~ ~ ~
+/wdn portal remove <x> <y> <z>
 ```
 
-**What happens**:
+**What it does:**
+- Completely removes a portal at the specified coordinates
 
-- Removes the target link from the specified portal
-- Portal becomes non-functional until linked again
-- Does not affect the target portal's link back
+**Examples:**
+```bash
+# Remove a portal at coordinates 0, 64, 0
+/wdn portal remove 0 64 0
 
-#### Remove Portal
+# Remove a portal at coordinates 50, 65, -25
+/wdn portal remove 50 65 -25
+```
+
+### Teleport Through Portal
 
 ```bash
-/wdn portal remove <position>
+/wdn portal teleport <x> <y> <z>
+/wdn portal teleport <x> <y> <z> <player>
 ```
 
-**Description**: Completely removes a portal and its structure.
+**What it does:**
+- Manually teleports yourself or another player through a portal
 
-**Parameters**:
+**Examples:**
+```bash
+# Teleport yourself through a portal at coordinates 0, 64, 0
+/wdn portal teleport 0 64 0
 
-- `<position>`: Block coordinates of the portal to remove
+# Teleport another player through a portal
+/wdn portal teleport 100 65 200 Steve
+```
 
-**Permission**: Level 2 (Moderator)
+## 🎪 Event Portal Commands
 
-**Examples**:
+Event portals are special portals that require moderator permissions to create and manage. They use the `/wdn event_portal` command structure.
+
+### Create Event Portal
 
 ```bash
-/wdn portal remove 100 64 200
-/wdn portal remove ~ ~ ~
+/wdn event_portal create <frame_color> <portal_x> <portal_y> <portal_z> <target_x> <target_y> <target_z>
+/wdn event_portal create <frame_color> <portal_x> <portal_y> <portal_z> <target_x> <target_y> <target_z> <name>
 ```
 
-**What happens**:
+**What it does:**
+- Creates a special event portal with both position and target specified
 
-- Destroys the physical portal structure
-- Removes the portal from the management system
-- Unlinks any connected portals
-- Cannot be undone
+**Examples:**
+```bash
+# Create an event portal with blue frame at coordinates 0,64,0 that teleports to 100,65,200
+/wdn event_portal create blue 0 64 0 100 65 200
 
-### Portal Teleportation
+# Create a named event portal with red frame
+/wdn event_portal create red 50 65 50 200 70 300 "Tournament Entry Portal"
 
-#### Teleport to Portal
+# Create an event portal with yellow frame for competitions
+/wdn event_portal create yellow 10 64 10 500 64 500 "Competition Arena Portal"
+```
+
+### List Event Portals
 
 ```bash
-/wdn portal teleport <position>
-/wdn portal teleport <position> <player>
+/wdn event_portal list
 ```
 
-**Description**: Teleports yourself or another player to a portal location.
+**What it does:**
+- Shows all event portals on the server
 
-**Parameters**:
+**Examples:**
+```bash
+# List all event portals
+/wdn event_portal list
+```
 
-- `<position>`: Block coordinates of the portal
-- `<player>`: Optional player name to teleport instead of yourself
-
-**Permission**: Level 2 (Moderator)
-
-**Examples**:
+### Set Event Portal Target
 
 ```bash
-/wdn portal teleport 100 64 200
-/wdn portal teleport 50 70 150 Steve
+/wdn event_portal set target <portal_uuid> <target_x> <target_y> <target_z>
+/wdn event_portal set target <portal_x> <portal_y> <portal_z> <target_x> <target_y> <target_z>
 ```
 
-**What happens**:
+**What it does:**
+- Changes where an event portal teleports players
 
-- Teleports to the portal's entrance position
-- Safe landing is guaranteed
-- Does not activate the portal (just teleports to its location)
+**Examples:**
+```bash
+# Set target using portal UUID
+/wdn event_portal set target abc12345-def6-7890-abcd-ef1234567890 200 70 300
 
-## 🎨 Portal Types
+# Set target using portal coordinates
+/wdn event_portal set target 0 64 0 150 65 250
+```
 
-### Standard Portal
+### Get Event Portal Information
 
-- **Creation**: Available to moderators
-- **Features**: Basic teleportation between dimensions
-- **Use Case**: General transportation between worlds
+```bash
+/wdn event_portal info <portal_uuid>
+/wdn event_portal info <x> <y> <z>
+```
 
-### Event Portal
+**What it does:**
+- Shows detailed information about an event portal
 
-- **Creation**: Moderator only
-- **Features**: Specialized for events and temporary connections
-- **Use Case**: Special events, tournaments, limited-time access
-- **See**: [Event Portal Commands](Commands-Event-Portal.md) for specialized commands
+**Examples:**
+```bash
+# Get info using portal UUID
+/wdn event_portal info abc12345-def6-7890-abcd-ef1234567890
 
-### Nether Portal
+# Get info using portal coordinates
+/wdn event_portal info 0 64 0
+```
 
-- **Creation**: Automatically generated or moderator-created
-- **Features**: Traditional nether transportation
-- **Use Case**: Nether access and fast travel
+### Remove Event Portal
 
-## 🎨 Frame Colors
+```bash
+/wdn event_portal remove <portal_uuid>
+/wdn event_portal remove <x> <y> <z>
+```
 
-Available frame colors for portal customization:
+**What it does:**
+- Removes an event portal (portal blocks remain)
 
-- `white`, `orange`, `magenta`, `light_blue`
-- `yellow`, `lime`, `pink`, `gray`
-- `light_gray`, `cyan`, `purple`, `blue`
-- `brown`, `green`, `red`, `black`
+**Examples:**
+```bash
+# Remove using portal UUID
+/wdn event_portal remove abc12345-def6-7890-abcd-ef1234567890
 
-## 🛡️ Safety Features
+# Remove using portal coordinates
+/wdn event_portal remove 0 64 0
+```
 
-### Portal Validation
+### Destroy Event Portal
 
-- Portals are validated before creation
-- Ensures safe teleportation locations
-- Prevents creation in dangerous areas
+```bash
+/wdn event_portal destroy <portal_uuid>
+/wdn event_portal destroy <x> <y> <z>
+```
 
-### Automatic Cleanup
+**What it does:**
+- Completely destroys an event portal including the physical blocks
 
-- Orphaned portals (without valid targets) are marked
-- Invalid portal data is automatically cleaned
-- Portal integrity is checked on server startup
+**Examples:**
+```bash
+# Destroy using portal UUID
+/wdn event_portal destroy abc12345-def6-7890-abcd-ef1234567890
 
-### Access Control
-
-- Portal creation requires moderator permissions
-- Portal usage can be restricted per portal type
-- Event portals have additional access controls
+# Destroy using portal coordinates
+/wdn event_portal destroy 0 64 0
+```
 
 ## 💡 Usage Examples
 
-### Creating a Hub System
+### Basic Portal Network
 
 ```bash
-# Create central hub portal
-/wdn portal create standard blue 0 64 0 "Hub Portal"
+# Create a player portal in the lobby
+/wdn portal create player blue 0 64 0 "Lobby Portal"
 
-# Create destination portals
-/wdn portal create standard red 1000 64 1000 "Mining World"
-/wdn portal create standard green -500 64 500 "Creative World"
+# Create a world portal in the creative dimension
+/wdn portal create world green 0 64 0 "Creative Portal"
 
-# Link portals (use actual UUIDs from creation)
-wdn portal link [hub_uuid] [mining_uuid]
-/wdn portal link [hub_uuid] [creative_uuid]
+# Get portal UUIDs from info commands
+/wdn portal info 0 64 0
+
+# Link the portals together (use actual UUIDs from info)
+/wdn portal link <lobby_portal_uuid> <creative_portal_uuid>
 ```
 
-### Event Setup
+### Event Management
 
 ```bash
-# Create event portal
-/wdn portal create event purple 100 64 200 "Tournament Arena"
+# Create an event portal for a tournament
+/wdn event_portal create red 50 65 100 200 70 300 "Tournament Portal"
 
-# Create return portal
-/wdn portal create event purple 2000 64 2000 "Arena Exit"
+# Get the portal UUID for management
+/wdn event_portal info 50 65 100
 
-# Link them
-/wdn portal link [arena_uuid] [exit_uuid]
+# Change the target if needed
+/wdn event_portal set target 50 65 100 250 70 350
+
+# Remove the portal after the event (keeps blocks)
+/wdn event_portal remove 50 65 100
+
+# Or completely destroy it (removes blocks)
+/wdn event_portal destroy 50 65 100
 ```
 
-### Portal Maintenance
+### Hub System
 
 ```bash
-# Check portal status
-/wdn portal info 100 64 200
+# Create unbound portals in different areas
+/wdn portal create unbound blue 0 64 0 "Hub Portal 1"
+/wdn portal create unbound red 100 64 0 "Hub Portal 2"
+/wdn portal create unbound green 0 64 100 "Hub Portal 3"
 
-# List all portals for inspection
-/wdn portal list
+# Link them in a network (get UUIDs first)
+/wdn portal info 0 64 0
+/wdn portal info 100 64 0
+/wdn portal info 0 64 100
 
-# Remove broken portal
-/wdn portal remove 50 70 150
+# Link portals together
+/wdn portal link <portal1_uuid> <portal2_uuid>
+/wdn portal link <portal2_uuid> <portal3_uuid>
+/wdn portal link <portal3_uuid> <portal1_uuid>
 ```
+
+## 🎯 Portal Types Explained
+
+### Player Portals
+- **Purpose**: Personal transportation for individual players
+- **Permissions**: Anyone can create
+- **Best for**: Small server setups, personal worlds
+
+### World Portals
+- **Purpose**: Major connections between dimensions
+- **Permissions**: Anyone can create
+- **Best for**: Main server transportation network
+
+### Unbound Portals
+- **Purpose**: Flexible portals that can be linked later
+- **Permissions**: Anyone can create
+- **Best for**: Complex portal networks, temporary connections
+
+### Event Portals
+- **Purpose**: Special portals for events and competitions
+- **Permissions**: Moderators only
+- **Best for**: Tournaments, special events, controlled access
+- **Features**: Can be created with immediate target, easier management
 
 ## 🎯 Best Practices
 
-### For Server Administrators
+### Portal Placement
 
-- Plan portal networks before creation
-- Use consistent naming conventions
-- Document portal UUIDs for management
-- Regular portal audits and cleanup
-- Test portal links before public use
+- **Build clear frames** around portals for visibility
+- **Add signs** explaining where each portal goes
+- **Use different colors** for different destinations
+- **Place in logical locations** like hub areas
 
-### Portal Network Design
+### Portal Management
 
-- Create central hub systems for easy navigation
-- Use color coding for different portal types
-- Place portals in accessible but protected areas
-- Maintain backup documentation of portal links
+- **Document portal UUIDs** for easy linking and management
+- **Use descriptive names** when creating portals
+- **Test portal links** before opening to players
+- **Remove unused portals** to keep things clean
 
-### Performance Considerations
+### Event Portal Tips
 
-- Limit the number of portals per dimension
-- Remove unused or broken portals regularly
-- Monitor portal usage for optimization opportunities
+- **Create with targets** - Event portals can have immediate destinations
+- **Use descriptive names** - Essential for event management
+- **Plan coordinates** - Know where portals and targets will be
+- **Clean up afterwards** - Remove or destroy when events end
+
+## 🚨 Common Issues & Solutions
+
+**"Portal not found"**
+- Check the coordinates are correct
+- Make sure you're in the right dimension
+- Verify the portal still exists with portal info commands
+
+**"Invalid portal type"**
+- Use only: `player`, `world`, `unbound`, or `event`
+- Check spelling and use lowercase
+
+**"Cannot create portal"**
+- Check you have the right permissions for the portal type
+- Make sure there's enough space at the coordinates
+- Verify the area isn't protected
+
+**"Portal link failed"**
+- Check both portal UUIDs are correct
+- Make sure both portals exist
+- Verify portals aren't already linked
+
+**"Portal is not an event portal"**
+- Make sure you're using event portal commands on actual event portals
+- Use regular portal commands for non-event portals
+
+## ⚠️ Important Notes
+
+- Portal UUIDs are generated automatically when you create portals
+- Use portal info commands to find portal UUIDs for linking
+- Event portals require moderator permissions to create
+- Event portals can be created with immediate targets
+- Removing a portal keeps the blocks, destroying removes everything
+- Players can walk through linked portals to teleport
 
 ## 🔗 Related Commands
 
-- [Event Portal Commands](Commands-Event-Portal.md) - Specialized event portal management
-- [Teleport Commands](Commands-Teleport.md) - Manual teleportation
-- [Dimension Commands](Commands-Dimension.md) - Dimension management
-
-The portal system provides a flexible and powerful way to create transportation networks between
-dimensions and locations.
+- [Dimension Commands](Commands-Dimension.md) - Create destinations for portals
+- [Teleport Commands](Commands-Teleport.md) - Alternative transportation
+- [Debug Commands](Commands-Debug.md) - Troubleshoot portal issues

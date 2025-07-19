@@ -1,257 +1,196 @@
 # 🤖 Auto-Teleport System
 
-The Auto-Teleport System allows you to automatically move players between dimensions based on
-specific triggers and timing conditions.
+The Auto-Teleport System lets you move players between worlds automatically, based on simple rules you set. This guide is written for everyone, including young players and people new to Minecraft servers.
 
 ## 🎯 What is Auto-Teleport?
 
-Auto-teleport creates automatic rules that trigger when certain events happen to players or based on
-time intervals.
-Instead of manually teleporting players, the system does it automatically based on conditions you
-set up.
+Auto-teleport means players are moved to different worlds or places without typing commands. You set up rules, and the system does the rest!
 
-### Common Use Cases
+### Common Uses
 
-- **Server Restart Recovery**: Teleport players to safe areas after server restarts
-- **Daily Events**: Move players to special areas on a daily basis
-- **Death Recovery**: Players teleport to a safe area when they die
-- **Regular Teleportation**: Continuous teleportation for specific areas
+- **Safe spawn after server restart** - Bring players to a safe lobby when server restarts
 
-## 🚀 Setting Up Auto-Teleport Rules
+- **Daily events** - Move players to special areas every day automatically
 
-### Basic Rule Creation
+- **Death recovery** - Send players to a safe place when they die
 
-Create a simple auto-teleport rule:
+- **Regular teleportation** - Move players to certain areas when they join
+
+## 🚀 How to Set Up Auto-Teleport Rules
+
+### Simple Rule Examples
 
 ```bash
-# Players go to lobby once per server join
-/wdn autoteleport add once_per_server_join lobby
+# Send players to lobby when they join the server
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension
 
-# Players go to spawn when they die
-/wdn autoteleport add on_death spawn
+# Send players to spawn when they die
+/wdn autoteleport add on_death world_dimension_nexus:spawn_dimension
 
-# Always teleport players to specific dimension
-/wdn autoteleport add always safezone
+# Always send players to a safe zone (continuously active)
+/wdn autoteleport add always world_dimension_nexus:safezone_dimension
 ```
 
-### Advanced Rule Creation
-
-Create rules with specific coordinates:
+### Advanced Rule Examples (with coordinates)
 
 ```bash
-# Teleport to specific location in lobby once per server join
-/wdn autoteleport add once_per_server_join lobby 0 64 0
+# Send players to a specific spot in the lobby when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension 0 64 0
 
-# Death teleport to safe house coordinates
-/wdn autoteleport add on_death safehouse 100 65 200
+# Send players to a safe house when they die
+/wdn autoteleport add on_death world_dimension_nexus:safehouse_dimension 100 65 200
 
-# Daily teleport to event area
-/wdn autoteleport add once_per_day events 50 64 50
+# Daily event teleport to specific coordinates
+/wdn autoteleport add once_per_day world_dimension_nexus:events_dimension 50 64 50
 ```
 
-## 🎯 Available Triggers
+## 🎯 Triggers (When Auto-Teleport Happens)
 
-### Once After Server Restart
+- **once_after_server_restart**: Moves players after the server restarts
 
-- **When it activates**: Once after the server has been restarted
-- **Use cases**: Recovery systems, server maintenance handling
-- **Example**:
+- **once_per_server_join**: Moves players every time they join the server
 
-```bash
-/wdn autoteleport add once_after_server_restart lobby
-```
+- **once_per_day**: Moves players once per day automatically
 
-### Once Per Server Join
+- **once_per_week**: Moves players once per week automatically
 
-- **When it activates**: Once each time a player joins the server
-- **Use cases**: Lobby systems, spawn areas, welcome zones
-- **Example**:
+- **once_per_month**: Moves players once per month automatically
 
-```bash
-/wdn autoteleport add once_per_server_join lobby
-```
+- **on_death**: Moves players when they die
 
-### Once Per Day
-
-- **When it activates**: Once per calendar day
-- **Use cases**: Daily events, special areas, time-based content
-- **Example**:
-
-```bash
-/wdn autoteleport add once_per_day daily_event
-```
-
-### Once Per Week
-
-- **When it activates**: Once per week
-- **Use cases**: Weekly events, periodic teleportation
-- **Example**:
-
-```bash
-/wdn autoteleport add once_per_week weekly_challenge
-```
-
-### Once Per Month
-
-- **When it activates**: Once per month
-- **Use cases**: Monthly events, rare teleportation
-- **Example**:
-
-```bash
-/wdn autoteleport add once_per_month monthly_special
-```
-
-### On Death
-
-- **When it activates**: When a player dies
-- **Use cases**: Death recovery, punishment systems, safe zones
-- **Example**:
-
-```bash
-/wdn autoteleport add on_death safezone
-```
-
-### Always
-
-- **When it activates**: Continuously active
-- **Use cases**: Forced teleportation areas, restricted zones
-- **Example**:
-
-```bash
-/wdn autoteleport add always restricted_area
-```
+- **always**: Keeps moving players to a place continuously
 
 ## 📋 Managing Auto-Teleport Rules
 
-### Viewing Current Rules
-
-See all active auto-teleport rules:
+### See All Rules
 
 ```bash
+# List all auto-teleport rules
 /wdn autoteleport list
 ```
 
-This shows:
+Shows all your auto-teleport rules, including:
+- Trigger type
+- Target world
+- Coordinates (if set)
+- How many times triggered
 
-- **Trigger type** (once_after_server_restart, once_per_server_join, once_per_day, once_per_week,
-  once_per_month, on_death, always)
-- **Target dimension**
-- **Coordinates** (if specified)
-- **Number of times triggered**
-
-### Removing Rules
-
-Remove a specific auto-teleport rule:
+### Remove a Rule
 
 ```bash
-# Remove the server join trigger rule
+# Remove a specific auto-teleport rule
 /wdn autoteleport remove once_per_server_join
 
-# Remove the death trigger rule
+# Remove another rule
 /wdn autoteleport remove on_death
 ```
 
-### Clearing All Rules
-
-Remove all auto-teleport rules at once:
+### Remove All Rules
 
 ```bash
+# Remove all auto-teleport rules (use with caution)
 /wdn autoteleport clear
 ```
 
-⚠️ **Warning**: This removes ALL auto-teleport rules permanently!
+⚠️ **Warning**: This deletes ALL auto-teleport rules!
 
-## 🏗️ Common Server Setups
+## 🏗️ Example Server Setups
 
-### Lobby Server Setup
-
-Perfect for servers with multiple game modes:
+### Lobby Server
 
 ```bash
-# Create lobby dimension
-/wdn dimension create lobby flat creative
-/wdn dimension set spawnpoint lobby 0 64 0
+# Create a lobby dimension for your server hub
+/wdn dimension create lobby_dimension flat creative
 
-# Set up auto-teleport rules
-/wdn autoteleport add once_per_server_join lobby
-/wdn autoteleport add on_death lobby
-/wdn autoteleport add once_after_server_restart lobby
+# Set the spawn point for the lobby
+/wdn dimension set spawnpoint world_dimension_nexus:lobby_dimension 0 64 0
+
+# Automatically teleport players to the lobby when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension
+
+# Send players to the lobby when they die
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
+
+# Send players to the lobby after server restart
+/wdn autoteleport add once_after_server_restart world_dimension_nexus:lobby_dimension
 ```
 
-### Event Server Setup
-
-For servers with regular events:
+### Event Server
 
 ```bash
-# Create event dimension
-/wdn dimension create events normal adventure
-/wdn dimension set spawnpoint events 0 64 0
+# Create an events dimension for special activities
+/wdn dimension create events_dimension normal adventure
 
-# Create main world
-/wdn dimension create mainworld normal survival
-/wdn dimension set spawnpoint mainworld 0 64 0
+# Set the spawn point for the events dimension
+/wdn dimension set spawnpoint world_dimension_nexus:events_dimension 0 64 0
 
-# Daily event teleportation
-/wdn autoteleport add once_per_day events
+# Create a main world for regular gameplay
+/wdn dimension create mainworld_dimension normal survival
 
-# Regular players go to main world when joining
-/wdn autoteleport add once_per_server_join mainworld
+# Set the spawn point for the main world
+/wdn dimension set spawnpoint world_dimension_nexus:mainworld_dimension 0 64 0
+
+# Automatically teleport players to the events dimension once per day
+/wdn autoteleport add once_per_day world_dimension_nexus:events_dimension
+
+# Automatically teleport players to the main world when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:mainworld_dimension
 ```
 
-### Hardcore Server Setup
-
-For challenging survival servers:
+### Hardcore Server
 
 ```bash
-# Create hardcore survival world
-/wdn dimension create hardcore normal survival
-/wdn dimension set spawnpoint hardcore 0 64 0
+# Create a hardcore dimension for challenging gameplay
+/wdn dimension create hardcore_dimension normal survival
 
-# Create spectator area for dead players
-/wdn dimension create graveyard void spectator
-/wdn dimension set spawnpoint graveyard 0 100 0
+# Set the spawn point for the hardcore dimension
+/wdn dimension set spawnpoint world_dimension_nexus:hardcore_dimension 0 64 0
 
-# Death sends to spectator area
-/wdn autoteleport add on_death graveyard
+# Create a graveyard dimension for dead players
+/wdn dimension create graveyard_dimension void spectator
+
+# Set the spawn point for the graveyard
+/wdn dimension set spawnpoint world_dimension_nexus:graveyard_dimension 0 100 0
+
+# Send players to the graveyard when they die
+/wdn autoteleport add on_death world_dimension_nexus:graveyard_dimension
 ```
 
-### Recovery Server Setup
-
-For servers that need restart recovery:
+### Recovery Server
 
 ```bash
-# Create main world
-/wdn dimension create mainworld normal survival
-/wdn dimension set spawnpoint mainworld 0 64 0
+# Create a main world for regular gameplay
+/wdn dimension create mainworld_dimension normal survival
 
-# Create safe recovery area
-/wdn dimension create recovery flat creative
-/wdn dimension set spawnpoint recovery 0 64 0
+# Set the spawn point for the main world
+/wdn dimension set spawnpoint world_dimension_nexus:mainworld_dimension 0 64 0
 
-# After server restart, move everyone to recovery area
-/wdn autoteleport add once_after_server_restart recovery
+# Create a recovery dimension for safe respawn
+/wdn dimension create recovery_dimension flat creative
+
+# Set the spawn point for the recovery dimension
+/wdn dimension set spawnpoint world_dimension_nexus:recovery_dimension 0 64 0
+
+# Send players to the recovery dimension after server restart
+/wdn autoteleport add once_after_server_restart world_dimension_nexus:recovery_dimension
 ```
 
-## ⚙️ Coordinate Handling
+## ⚙️ Coordinates
 
-### Using Current Position
+- Use your current position:
 
-When setting up rules from your current location:
+  `/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension ~ ~ ~`  # Teleport to your current position
 
-```bash
-# Stand where you want players to teleport
-/wdn autoteleport add once_per_server_join lobby ~ ~ ~
-```
+- Use specific coordinates:
 
-### Using Specific Coordinates
+  `/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension 0 64 0`  # Teleport to a specific location
 
-For precise control:
+## 💡 Tips
 
-```bash
-# Exact spawn platform coordinates
-/wdn autoteleport add once_per_server_join lobby 0 64 0
+- You can mix and match rules for your server needs
 
-# Multiple spawn points for different triggers
-/wdn autoteleport add on_death safezone 100 65 200
-/wdn autoteleport add once_per_day events 50 64 50
-```
+- Always test your rules to make sure they work as expected
+
+- Ask for help if you get stuck—auto-teleport is for everyone!
+
+- Use descriptive dimension names to make commands easier to understand

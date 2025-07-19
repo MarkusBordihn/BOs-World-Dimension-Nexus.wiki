@@ -24,9 +24,8 @@ Before starting, ensure you have:
 
 ## 🚀 Quick Start: Import Pre-built Lobby
 
-The fastest way to get started is using our pre-built lobby dimension:
-
 ```bash
+# Import a pre-built lobby dimension for instant setup
 /wdn dimension import lobby_dimension.wdn
 ```
 
@@ -40,7 +39,7 @@ This command imports a complete lobby dimension with:
 **Expected output:**
 
 ```
-Successfully imported dimension 'lobby' from lobby_dimension.wdn
+Successfully imported dimension 'lobby_dimension' from lobby_dimension.wdn
 Dimension loaded and ready for use.
 ```
 
@@ -52,10 +51,9 @@ exploring the layout.
 
 ## 🔄 Testing the Imported Lobby
 
-Test your new lobby immediately after import:
-
 ```bash
-/wdn teleport dimension lobby
+# Teleport to the lobby dimension to explore and test
+/wdn teleport dimension world_dimension_nexus:lobby_dimension
 ```
 
 You can explore the structure and test basic functionality right away, but remember that some
@@ -63,30 +61,28 @@ features will only work after a server restart.
 
 ## 🏗️ Alternative: Create Custom Lobby from Scratch
 
-If you prefer to build your own lobby from the ground up:
-
 ```bash
-/wdn dimension create lobby flat creative
+# Create a new lobby dimension with flat terrain and adventure mode
+/wdn dimension create lobby_dimension flat adventure
 ```
 
 This command:
 
-- **Creates** a dimension named "lobby"
+- **Creates** a dimension named "lobby_dimension"
 - **Uses** flat world generation (perfect for building)
-- **Sets** creative mode for easy construction
+- **Sets** adventure mode for lobby navigation
 
 **Expected output:**
 
 ```
-Successfully created dimension 'lobby' with flat generation and creative mode.
+Successfully created dimension 'lobby_dimension' with flat generation and adventure mode.
 ```
 
 ## 🚀 Step 2: Teleport and Start Building
 
-Enter your new lobby dimension:
-
 ```bash
-/wdn teleport dimension lobby
+# Enter your new lobby dimension to start building
+/wdn teleport dimension world_dimension_nexus:lobby_dimension
 ```
 
 You'll spawn on a flat grass world. Now let's build an impressive lobby!
@@ -121,21 +117,21 @@ For custom lobbies or spawn point adjustments:
 3. **Set the spawn point:**
 
 ```bash
-/wdn dimension set spawnpoint lobby ~ ~ ~
+# Set the spawn point to your current location in the lobby dimension
+/wdn dimension set spawnpoint world_dimension_nexus:lobby_dimension ~ ~ ~
 ```
 
 **Expected output:**
 
 ```
-Set spawn point for dimension 'lobby' to [0, 65, 0]
+Set spawn point for dimension 'world_dimension_nexus:lobby_dimension' to [0, 65, 0]
 ```
 
 ## 🎮 Step 4: Configure Game Mode
 
-For most lobby systems, adventure mode works best:
-
 ```bash
-/wdn dimension set gametype lobby adventure
+# Set the default game mode for the lobby dimension to adventure
+/wdn dimension set gametype world_dimension_nexus:lobby_dimension adventure
 ```
 
 **Why adventure mode?**
@@ -167,7 +163,7 @@ Modify the existing teleport signs or create new ones:
 ```
 [CREATIVE WORLD]
 Stand here and type:
-/wdn teleport dimension creative
+/wdn teleport dimension world_dimension_nexus:creative_dimension
 ```
 
 **Or use auto-teleport zones:**
@@ -182,22 +178,22 @@ Stand here and type:
 Make your lobby the central hub with auto-teleport rules:
 
 ```bash
-# New players start in lobby
-/wdn autoteleport add on_first_join lobby
+# Automatically send new players to the lobby
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension
 
-# Players return to lobby when they die
-/wdn autoteleport add on_death lobby
+# Send players to the lobby when they die
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
 
-# Players return to lobby after server restarts
-/wdn autoteleport add on_server_restart lobby
+# Send players to the lobby after server restarts
+/wdn autoteleport add once_after_server_restart world_dimension_nexus:lobby_dimension
 ```
 
 **Expected output for each:**
 
 ```
-Successfully added auto-teleport rule: on_first_join -> lobby
-Successfully added auto-teleport rule: on_death -> lobby
-Successfully added auto-teleport rule: on_server_restart -> lobby
+Successfully added auto-teleport rule: once_per_server_join -> world_dimension_nexus:lobby_dimension
+Successfully added auto-teleport rule: on_death -> world_dimension_nexus:lobby_dimension
+Successfully added auto-teleport rule: once_after_server_restart -> world_dimension_nexus:lobby_dimension
 ```
 
 ## 🏗️ Step 7: Connect Other Worlds
@@ -205,30 +201,32 @@ Successfully added auto-teleport rule: on_server_restart -> lobby
 ### Create Connected Dimensions
 
 ```bash
-# Main survival world
-/wdn dimension create survival normal survival
+# Create a main survival world
+/wdn dimension create survival_dimension normal survival
 
-# Creative building world
-/wdn dimension create creative void creative
+# Create a creative building world
+/wdn dimension create creative_dimension void creative
 
-# Minigames area
-/wdn dimension create minigames flat adventure
+# Create a minigames area
+/wdn dimension create minigames_dimension flat adventure
 
-# Staff area
-/wdn dimension create staff void creative
+# Create a staff area
+/wdn dimension create staff_dimension void creative
 ```
 
 ### Test Connections
 
 ```bash
-# Test teleportation to each world
-/wdn teleport dimension survival
+# Test teleportation to survival world
+/wdn teleport dimension world_dimension_nexus:survival_dimension
 /wdn teleport back
 
-/wdn teleport dimension creative
+# Test teleportation to creative world
+/wdn teleport dimension world_dimension_nexus:creative_dimension
 /wdn teleport back
 
-/wdn teleport dimension minigames
+# Test teleportation to minigames area
+/wdn teleport dimension world_dimension_nexus:minigames_dimension
 /wdn teleport back
 ```
 
@@ -239,10 +237,10 @@ Successfully added auto-teleport rule: on_server_restart -> lobby
 Create different sections for different purposes:
 
 ```bash
-# Create specialized lobby areas
-/wdn dimension create lobby_events flat adventure
-/wdn dimension create lobby_vip flat creative
-/wdn dimension create lobby_tutorial flat adventure
+# Create specialized lobby areas for events, VIPs, and tutorials
+/wdn dimension create lobby_events_dimension flat adventure
+/wdn dimension create lobby_vip_dimension flat creative
+/wdn dimension create lobby_tutorial_dimension flat adventure
 ```
 
 ### Themed Sections
@@ -278,16 +276,16 @@ Add interactive features to enhance player experience:
 ### Test Scenarios
 
 ```bash
-# Test new player experience
-/wdn autoteleport add on_first_join lobby
+# Test new player experience by setting auto-teleport to lobby
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension
 # Have a test account join the server
 
-# Test death recovery
-/wdn autoteleport add on_death lobby
+# Test death recovery by sending players to lobby on death
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
 # Test dying in various dimensions
 
-# Test server restart recovery
-/wdn autoteleport add on_server_restart lobby
+# Test server restart recovery by sending players to lobby
+/wdn autoteleport add once_after_server_restart world_dimension_nexus:lobby_dimension
 # Restart server and verify functionality
 ```
 
@@ -304,14 +302,14 @@ Add interactive features to enhance player experience:
 ### Launch Commands
 
 ```bash
-# Export lobby for backup
-/wdn dimension export lobby
+# Export the lobby dimension for backup
+/wdn dimension export world_dimension_nexus:lobby_dimension
 
-# Verify all auto-teleport rules
+# List all auto-teleport rules for verification
 /wdn autoteleport list
 
-# Check dimension information
-/wdn dimension info lobby
+# Get information about the lobby dimension
+/wdn dimension info world_dimension_nexus:lobby_dimension
 ```
 
 ## 💡 Advanced Lobby Concepts
@@ -319,34 +317,34 @@ Add interactive features to enhance player experience:
 ### Multi-Hub System
 
 ```bash
-# Create specialized hubs
-/wdn dimension create hub_survival flat adventure
-/wdn dimension create hub_creative flat creative
-/wdn dimension create hub_events flat adventure
+# Create specialized hubs for different server areas
+/wdn dimension create hub_survival_dimension flat adventure
+/wdn dimension create hub_creative_dimension flat creative
+/wdn dimension create hub_events_dimension flat adventure
 
-# Connect them with auto-teleport rules
-/wdn autoteleport add on_first_join hub_survival
+# Connect new players to the survival hub automatically
+/wdn autoteleport add once_per_server_join world_dimension_nexus:hub_survival_dimension
 ```
 
 ### Seasonal Lobbies
 
 ```bash
-# Create seasonal variations
-/wdn dimension create lobby_christmas flat adventure
-/wdn dimension create lobby_halloween flat adventure
+# Create seasonal lobby dimensions for events
+/wdn dimension create lobby_christmas_dimension flat adventure
+/wdn dimension create lobby_halloween_dimension flat adventure
 
-# Switch auto-teleport rules for events
-/wdn autoteleport remove on_first_join
-/wdn autoteleport add on_first_join lobby_christmas
+# Switch auto-teleport rules for seasonal events
+/wdn autoteleport remove once_per_server_join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_christmas_dimension
 ```
 
 ### VIP/Donor Lobbies
 
 ```bash
-# Create special areas for supporters
-/wdn dimension create vip_lobby flat creative
+# Create a special VIP lobby for supporters
+/wdn dimension create vip_lobby_dimension flat creative
 
-# Use permission-based access
+# Use permission-based access for VIPs
 # (Players with special permissions can access via commands)
 ```
 
@@ -362,11 +360,11 @@ Add interactive features to enhance player experience:
 ### Backup Schedule
 
 ```bash
-# Weekly lobby backup
-/wdn dimension export lobby
+# Weekly backup of the lobby dimension
+/wdn dimension export world_dimension_nexus:lobby_dimension
 
-# Before major changes
-/wdn dimension export lobby
+# Backup before major changes
+/wdn dimension export world_dimension_nexus:lobby_dimension
 # Make changes
 # Test thoroughly
 ```
@@ -383,11 +381,17 @@ Add interactive features to enhance player experience:
 ### A Great Lobby Should:
 
 ✅ **Welcome new players** with clear information
+
 ✅ **Provide easy navigation** to all server areas
+
 ✅ **Prevent griefing** while allowing exploration
+
 ✅ **Load quickly** without lag
+
 ✅ **Look impressive** and professional
+
 ✅ **Function reliably** across server restarts
+
 ✅ **Scale well** with increasing player count
 
 ### Common Improvements
@@ -405,5 +409,4 @@ Add interactive features to enhance player experience:
 - [Auto-Teleport System](Auto-Teleport-System.md) - Advanced automation rules
 - [Game Mode Management](Game-Mode-Management.md) - Optimize player experience
 
-Your lobby system is now complete and ready to welcome players to your multi-dimensional server!
-Remember to keep improving based on player feedback and server needs!
+Your lobby system is now complete and ready to welcome players to your multi-dimensional server! Remember to keep improving based on player feedback and server needs!

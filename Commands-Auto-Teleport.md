@@ -1,109 +1,97 @@
 # 🤖 Auto-Teleport Commands
 
-This page provides a complete reference for all auto-teleport commands in World Dimension Nexus.
-Auto-teleport creates automatic rules that trigger teleportation based on specific events. All
-commands start with `/wdn autoteleport`.
+This page explains all auto-teleport commands in World Dimension Nexus. The guide is written for everyone, including young players and people new to Minecraft servers.
 
 ## 🔐 Permission Requirements
 
-- **Level 2 (Moderator)** 🛡️: All auto-teleport commands
+- **Level 2 (Moderator)** 🛡️: You need this level for all auto-teleport commands
 
 ## 📝 Command Reference
 
-### Creating Auto-Teleport Rules
-
-#### Add Auto-Teleport to Spawn
+### Add Auto-Teleport Rule
 
 ```bash
 /wdn autoteleport add <trigger> <dimension>
-```
-
-**Description**: Creates an auto-teleport rule that sends players to the spawn point of a dimension
-when the trigger occurs.
-
-**Parameters**:
-
-- `<trigger>`: When the teleportation should happen (see trigger types below)
-- `<dimension>`: Target dimension name
-
-**Examples**:
-
-```bash
-/wdn autoteleport add on_death lobby
-/wdn autoteleport add on_first_join spawn
-/wdn autoteleport add on_server_restart safezone
-```
-
-#### Add Auto-Teleport to Specific Location
-
-```bash
 /wdn autoteleport add <trigger> <dimension> <x> <y> <z>
 ```
 
-**Description**: Creates an auto-teleport rule that sends players to specific coordinates when the
-trigger occurs.
+**What it does:**
+- Moves players to a world or location when something happens (the trigger)
 
-**Parameters**:
+**Parameters:**
+- `<trigger>`: When the teleport should happen (see list below)
+- `<dimension>`: Name of the world to send players to
+- `<x> <y> <z>`: (Optional) Exact coordinates to send players to
 
-- `<trigger>`: When the teleportation should happen
-- `<dimension>`: Target dimension name
-- `<x> <y> <z>`: Exact coordinates to teleport to
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn autoteleport add on_death lobby 0 65 0
-/wdn autoteleport add on_first_join creative 100 64 200
+# Send players to the lobby when they die
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
+
+# Send players to the spawn dimension when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:spawn_dimension
+
+# Send players to a specific spot in the lobby when they die
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension 0 65 0
+
+# Send players to a specific spot in the creative dimension when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:creative_dimension 100 64 200
 ```
 
-### Managing Auto-Teleport Rules
-
-#### Remove Auto-Teleport Rule
+### Remove Auto-Teleport Rule
 
 ```bash
 /wdn autoteleport remove <trigger>
 ```
 
-**Description**: Removes an existing auto-teleport rule for the specified trigger.
+**What it does:**
+- Deletes the auto-teleport rule for the chosen trigger
 
-**Examples**:
-
+**Examples:**
 ```bash
+# Remove the death teleport rule
 /wdn autoteleport remove on_death
-/wdn autoteleport remove on_first_join
+
+# Remove the server join rule
+/wdn autoteleport remove once_per_server_join
 ```
 
-#### List Auto-Teleport Rules
+### List Auto-Teleport Rules
 
 ```bash
 /wdn autoteleport list
 ```
 
-**Description**: Shows all currently configured auto-teleport rules.
+**What it does:**
+- Shows all current auto-teleport rules
 
-#### Clear All Auto-Teleport Rules
+### Clear All Auto-Teleport Rules
 
 ```bash
 /wdn autoteleport clear
 ```
 
-**Description**: Removes all auto-teleport rules. Use with caution!
+**What it does:**
+- Deletes all auto-teleport rules. Use with caution!
 
-### Advanced Configuration
+### Advanced Settings
 
-#### Set Position for Existing Rule
+#### Change Position for a Rule
 
 ```bash
 /wdn autoteleport set position <trigger> <x> <y> <z>
 ```
 
-**Description**: Updates the teleport position for an existing auto-teleport rule.
+**What it does:**
+- Updates the teleport location for an existing rule
 
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn autoteleport set position on_death 0 70 0
-/wdn autoteleport set position on_first_join 50 64 -100
+# Change the position for the death teleport rule
+/wdn autoteleport set position on_death 50 70 -25
+
+# Update the server join teleport location
+/wdn autoteleport set position once_per_server_join 0 65 0
 ```
 
 #### Set Countdown Timer
@@ -112,17 +100,16 @@ trigger occurs.
 /wdn autoteleport set countdown <trigger> <seconds>
 ```
 
-**Description**: Sets a countdown delay (0-60 seconds) before the auto-teleport triggers.
+**What it does:**
+- Adds a delay (0-60 seconds) before teleport happens
 
-**Parameters**:
-
-- `<seconds>`: Delay in seconds (0-60)
-
-**Examples**:
-
+**Examples:**
 ```bash
+# Add a 5 second countdown before teleporting on death
 /wdn autoteleport set countdown on_death 5
-/wdn autoteleport set countdown on_first_join 3
+
+# Add a 3 second countdown for server join teleport
+/wdn autoteleport set countdown once_per_server_join 3
 ```
 
 #### Set Movement Detection
@@ -131,78 +118,85 @@ trigger occurs.
 /wdn autoteleport set movement_detection <trigger> <true|false>
 ```
 
-**Description**: Enables or disables movement detection for the trigger. When enabled, player
-movement can cancel the teleport countdown.
+**What it does:**
+- If true, moving cancels the teleport countdown
 
-**Examples**:
-
+**Examples:**
 ```bash
+# Cancel teleport if player moves before countdown ends
 /wdn autoteleport set movement_detection on_death true
-/wdn autoteleport set movement_detection on_first_join false
+
+# Don't cancel teleport if player moves
+/wdn autoteleport set movement_detection on_death false
 ```
 
 ## 🎯 Trigger Types
 
-Available triggers for auto-teleport rules:
-
-- **`on_death`** - When a player dies
-- **`on_first_join`** - When a player joins the server for the first time
-- **`on_server_restart`** - When the server restarts and players reconnect
-- **`on_respawn`** - When a player respawns after death
+- **`once_after_server_restart`**: When the server restarts and players reconnect
+- **`once_per_server_join`**: Each time a player joins the server
+- **`once_per_day`**: Once per day
+- **`once_per_week`**: Once per week
+- **`once_per_month`**: Once per month
+- **`on_death`**: When a player dies
+- **`always`**: Always active (continuously teleports players)
 
 ## 💡 Usage Examples
 
-### Basic Server Setup
+### Basic Setup
 
 ```bash
-# New players start in lobby
-/wdn autoteleport add on_first_join lobby
+# Send players to the lobby when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension
 
-# Players return to lobby when they die
-/wdn autoteleport add on_death lobby
+# Send players to the lobby when they die
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
 
-# Players return to lobby after server restarts
-/wdn autoteleport add on_server_restart lobby
+# Send players to the lobby after server restart
+/wdn autoteleport add once_after_server_restart world_dimension_nexus:lobby_dimension
 ```
 
-### Advanced Setup with Coordinates
+### Advanced Setup
 
 ```bash
-# Specific spawn location in lobby
-/wdn autoteleport add on_first_join lobby 0 65 0
+# Send players to a specific spot in the lobby when they join
+/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension 0 65 0
 
-# Death teleport with 5-second countdown
-/wdn autoteleport add on_death safezone 10 64 10
+# Send players to a safezone when they die
+/wdn autoteleport add on_death world_dimension_nexus:safezone_dimension 10 64 10
+
+# Add a 5 second countdown before teleporting on death
 /wdn autoteleport set countdown on_death 5
+
+# Cancel teleport if player moves before countdown ends
 /wdn autoteleport set movement_detection on_death true
 ```
 
 ### Managing Rules
 
 ```bash
-# View current rules
+# List all auto-teleport rules
 /wdn autoteleport list
 
-# Remove specific rule
+# Remove the death teleport rule
 /wdn autoteleport remove on_death
 
-# Update position for existing rule
-/wdn autoteleport set position on_first_join 100 70 -50
+# Change the position for the server join rule
+/wdn autoteleport set position once_per_server_join 100 70 -50
 
-# Clear all rules (emergency reset)
+# Remove all auto-teleport rules (use with caution)
 /wdn autoteleport clear
 ```
 
 ## ⚠️ Important Notes
 
-- **Trigger uniqueness**: Each trigger can only have one auto-teleport rule
-- **Dimension validation**: Target dimensions must exist before creating rules
-- **Movement detection**: Prevents teleport if player moves during countdown
-- **Countdown limits**: Maximum 60 seconds delay allowed
-- **Permission inheritance**: Players need teleport permissions for auto-teleport to work
+- Each trigger can only have one rule
+- The world must exist before you create a rule
+- Movement detection stops teleport if you move during countdown
+- Maximum countdown is 60 seconds
+- You need teleport permissions for auto-teleport to work
 
 ## 🔗 Related Commands
 
 - [Teleport Commands](Commands-Teleport.md) - Manual teleportation
-- [Dimension Commands](Commands-Dimension.md) - Managing dimensions
-- [Auto-Teleport System](Auto-Teleport-System.md) - Detailed system guide
+- [Dimension Commands](Commands-Dimension.md) - Managing worlds
+- [Auto-Teleport System](Auto-Teleport-System.md) - How auto-teleport works

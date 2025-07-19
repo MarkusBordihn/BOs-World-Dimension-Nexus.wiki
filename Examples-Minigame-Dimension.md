@@ -1,7 +1,6 @@
 # 🎮 Example: Creating a Minigame Dimension
 
-This tutorial will guide you through creating a dedicated dimension for hosting minigames and events
-on your server.
+This tutorial will guide you through creating a dedicated dimension for hosting minigames and events on your server.
 
 ## 🎯 What We'll Build
 
@@ -20,21 +19,18 @@ By the end of this tutorial, you'll have:
 
 ## 🏗️ Step 1: Create the Minigame Dimension
 
-Create a flat world perfect for building custom arenas:
-
 ```bash
-/wdn dimension create minigames flat adventure
+# Create a flat minigame dimension with adventure mode for events
+/wdn dimension create minigames_dimension flat adventure
 ```
 
-This creates a dimension with flat generation and adventure mode to prevent block breaking during
-games.
+This creates a dimension with flat generation and adventure mode to prevent block breaking during games.
 
 ## 🚀 Step 2: Design the Layout
 
-Enter your minigame dimension and plan the layout:
-
 ```bash
-/wdn teleport dimension minigames
+# Teleport to the minigames dimension to start building
+/wdn teleport dimension world_dimension_nexus:minigames_dimension
 ```
 
 **Recommended Layout:**
@@ -62,10 +58,10 @@ Build a central hub with:
 
 ```bash
 # Set spawn point at hub center
-/wdn dimension set spawnpoint minigames ~ ~ ~
+/wdn dimension set spawnpoint world_dimension_nexus:minigames_dimension ~ ~ ~
 
-# Ensure adventure mode
-/wdn dimension set gametype minigames adventure
+# Ensure adventure mode for minigames
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension adventure
 ```
 
 ## 🏟️ Step 4: Create Game Arenas
@@ -98,27 +94,25 @@ Build a central hub with:
 
 ### Switching Game Modes
 
-For different game phases:
-
 ```bash
 # Preparation phase - allow building/setup
-/wdn dimension set gametype minigames creative
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension creative
 
 # Game active - prevent modifications
-/wdn dimension set gametype minigames adventure
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension adventure
 
 # Spectator mode for eliminated players
-/wdn dimension set gametype minigames spectator
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension spectator
 ```
 
 ### Auto-Teleport for Events
 
 ```bash
 # Direct players to minigames for special events
-/wdn autoteleport add on_tournament_start minigames
+/wdn autoteleport add once_per_day world_dimension_nexus:minigames_dimension
 
 # Return to lobby after games
-/wdn autoteleport add on_game_end lobby
+/wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
 ```
 
 ## 🎪 Step 6: Event Coordination
@@ -134,21 +128,21 @@ For different game phases:
 
 ```bash
 # Quick teleport players to specific arenas
-/wdn teleport dimension minigames 50 65 0  # Parkour
-/wdn teleport dimension minigames -50 65 0 # PvP
+/wdn teleport dimension world_dimension_nexus:minigames_dimension 50 65 0  # Parkour
+/wdn teleport dimension world_dimension_nexus:minigames_dimension -50 65 0 # PvP
 
 # Switch eliminated players to spectator
-/wdn dimension set gametype minigames spectator
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension spectator
 ```
 
 ### Post-Game
 
 ```bash
 # Reset for next round
-/wdn dimension set gametype minigames adventure
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension adventure
 
 # Teleport winners to victory area
-/wdn teleport dimension minigames 0 75 0
+/wdn teleport dimension world_dimension_nexus:minigames_dimension 0 75 0
 ```
 
 ## 🔄 Step 7: Arena Reset Systems
@@ -157,7 +151,7 @@ For different game phases:
 
 ```bash
 # Reset spawn points for new rounds
-/wdn dimension set spawnpoint minigames 0 65 0
+/wdn dimension set spawnpoint world_dimension_nexus:minigames_dimension 0 65 0
 
 # Clear specific areas (use with caution)
 # Manually rebuild or use structure blocks for complex resets
@@ -166,11 +160,11 @@ For different game phases:
 ### Backup and Restore
 
 ```bash
-# Export clean arena setup
-/wdn dimension export minigames_clean
+# Export clean arena setup for future use
+/wdn dimension export world_dimension_nexus:minigames_dimension
 
-# Restore after events
-/wdn dimension import minigames_clean.wdn
+# Restore arena after events
+/wdn dimension import minigames_clean.wdn world_dimension_nexus:minigames_dimension
 ```
 
 ## 📋 Game Type Examples
@@ -179,19 +173,18 @@ For different game phases:
 
 ```bash
 # Round 1: PvP eliminations
-/wdn teleport dimension minigames -50 65 0
+/wdn teleport dimension world_dimension_nexus:minigames_dimension -50 65 0
 
 # Round 2: Parkour time trials
-/wdn teleport dimension minigames 50 65 0
+/wdn teleport dimension world_dimension_nexus:minigames_dimension 50 65 0
 
 # Finals: Build battle
-/wdn teleport dimension minigames 0 65 50
+/wdn teleport dimension world_dimension_nexus:minigames_dimension 0 65 50
 ```
 
 ### Rotation Events
 
-Set up automated rotation between different game types using auto-teleport rules and scheduled
-commands.
+Set up automated rotation between different game types using auto-teleport rules and scheduled commands.
 
 ## 🎯 Success Tips
 

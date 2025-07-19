@@ -1,283 +1,233 @@
 # 🌍 Dimension Commands
 
-This page provides a complete reference for all dimension-related commands in World Dimension Nexus.
-All commands start with `/wdn dimension`.
+This page explains all commands for creating and managing worlds (dimensions) in World Dimension Nexus. The guide is written for everyone, including young players and people new to Minecraft servers.
 
 ## 🔐 Permission Requirements
 
-- **Level 2 (Moderator)** 🛡️: `list`, `info`
-- **Level 3 (Gamemaster)** ⚔️: `create`, `set`
-- **Level 4 (Admin)** 👑: `remove`, `import`
-- **Level 4 (Owner)** 👑: `export`
+- **Level 2 (Moderator)** 🛡️: See and get info about worlds
+- **Level 3 (Gamemaster)** ⚔️: Create and change worlds
+- **Level 4 (Admin/Owner)** 👑: Remove, import, and export worlds
 
 ## 📝 Command Reference
 
-### Basic Information Commands
-
-#### List All Dimensions
+### See All Worlds
 
 ```bash
 /wdn dimension list
 ```
 
-**Description**: Shows all available dimensions on the server, including vanilla and custom
-dimensions.
+**What it does:**
+- Shows all available worlds on the server
 
-**Permission**: Level 2 (Moderator)
-
-#### Get Dimension Information
+### Get World Information
 
 ```bash
 /wdn dimension info <dimension_name>
 ```
 
-**Description**: Displays detailed information about a specific dimension.
+**What it does:**
+- Shows details about a specific world
 
-**Parameters**:
+**Examples:**
+```bash
+# Get information about the lobby dimension
+/wdn dimension info world_dimension_nexus:lobby_dimension
 
-- `<dimension_name>`: Name of the dimension to inspect
+# Get information about the creative dimension
+/wdn dimension info world_dimension_nexus:creative_dimension
+```
 
-**Permission**: Level 2 (Moderator)
-
-### Dimension Creation
-
-#### Create Basic Dimension
+### Create a New World
 
 ```bash
 /wdn dimension create <name>
-```
-
-**Description**: Creates a new dimension with default settings (void generation, survival mode).
-
-**Parameters**:
-
-- `<name>`: Unique name for the dimension (lowercase, numbers, underscore, hyphen only)
-
-**Permission**: Level 3 (Gamemaster)
-
-#### Create Dimension with Type
-
-```bash
 /wdn dimension create <name> <type>
-```
-
-**Description**: Creates a new dimension with specified world generation type.
-
-**Parameters**:
-
-- `<name>`: Unique name for the dimension
-- `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
-
-**Permission**: Level 3 (Gamemaster)
-
-#### Create Dimension with Type and Game Mode
-
-```bash
 /wdn dimension create <name> <type> <gametype>
 ```
 
-**Description**: Creates a new dimension with specified world generation type and game mode.
-
-**Parameters**:
-
-- `<name>`: Unique name for the dimension
-- `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
+**Parameters:**
+- `<name>`: Unique name (lowercase, numbers, underscore, hyphen)
+- `<type>`: World type (`void`, `flat`, `normal`, `skyblock`)
 - `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
 
-**Permission**: Level 3 (Gamemaster)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn dimension create creative void creative
-/wdn dimension create survival normal survival
-/wdn dimension create minigames flat adventure
+# Create a creative dimension with void generation and creative mode
+/wdn dimension create creative_dimension void creative
+
+# Create a survival dimension with normal terrain and survival mode
+/wdn dimension create survival_dimension normal survival
+
+# Create a minigames dimension with flat terrain and adventure mode
+/wdn dimension create minigames_dimension flat adventure
+
+# Create a skyblock dimension with skyblock generation and survival mode
+/wdn dimension create skyblock_dimension skyblock survival
 ```
 
-### Dimension Management
-
-#### Set Spawn Point
+### Set Spawn Point
 
 ```bash
 /wdn dimension set spawnpoint <dimension_name> <x> <y> <z>
 ```
 
-**Description**: Sets the spawn point for a dimension to specific coordinates.
+**What it does:**
+- Sets where players appear in the world
 
-**Parameters**:
-
-- `<dimension_name>`: Target dimension name
-- `<x> <y> <z>`: Coordinates for the spawn point
-
-**Permission**: Level 3 (Gamemaster)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn dimension set spawnpoint lobby 0 65 0
-/wdn dimension set spawnpoint creative 100 64 200
+# Set the spawn point for the lobby dimension
+/wdn dimension set spawnpoint world_dimension_nexus:lobby_dimension 0 65 0
+
+# Set the spawn point for the creative dimension
+/wdn dimension set spawnpoint world_dimension_nexus:creative_dimension 100 64 200
+
+# Set the spawn point for the survival dimension
+/wdn dimension set spawnpoint world_dimension_nexus:survival_dimension -50 70 150
 ```
 
-#### Set Game Type
+### Change Game Mode
 
 ```bash
 /wdn dimension set gametype <dimension_name> <gametype>
 ```
 
-**Description**: Changes the game mode for a dimension.
+**What it does:**
+- Changes the default game mode for a world
 
-**Parameters**:
-
-- `<dimension_name>`: Target dimension name
-- `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
-
-**Permission**: Level 3 (Gamemaster)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn dimension set gametype creative creative
-/wdn dimension set gametype minigames adventure
+# Set the default game mode for the creative dimension
+/wdn dimension set gametype world_dimension_nexus:creative_dimension creative
+
+# Set the default game mode for the minigames dimension
+/wdn dimension set gametype world_dimension_nexus:minigames_dimension adventure
+
+# Set the default game mode for the survival dimension
+/wdn dimension set gametype world_dimension_nexus:survival_dimension survival
 ```
 
-### Import/Export Operations
-
-#### Export Dimension
+### Export a World
 
 ```bash
 /wdn dimension export <dimension>
 ```
 
-**Description**: Exports a dimension to a .wdn file for backup or sharing.
+**What it does:**
+- Saves a world to a file for backup or sharing
 
-**Parameters**:
-
-- `<dimension>`: Dimension to export (supports vanilla dimensions like `minecraft:overworld`)
-
-**Permission**: Level 4 (Owner)
-
-**Examples**:
-
+**Examples:**
 ```bash
-/wdn dimension export creative
+# Export the creative dimension for backup
+/wdn dimension export world_dimension_nexus:creative_dimension
+
+# Export the overworld dimension
 /wdn dimension export minecraft:overworld
-/wdn dimension export minecraft:nether
+
+# Export the lobby dimension for sharing
+/wdn dimension export world_dimension_nexus:lobby_dimension
 ```
 
-#### Import Dimension
+### Import a World
 
 ```bash
 /wdn dimension import <file>
-```
-
-**Description**: Imports a dimension from a .wdn file using the original name.
-
-**Parameters**:
-
-- `<file>`: Name of the .wdn file in the exports directory
-
-**Permission**: Level 4 (Admin)
-
-#### Import Dimension with Custom Name
-
-```bash
 /wdn dimension import <file> <name>
-```
-
-**Description**: Imports a dimension from a .wdn file with a new name.
-
-**Parameters**:
-
-- `<file>`: Name of the .wdn file in the exports directory
-- `<name>`: New name for the imported dimension
-
-**Permission**: Level 4 (Admin)
-
-#### Import Dimension with Custom Name and Type
-
-```bash
 /wdn dimension import <file> <name> <type>
 ```
 
-**Description**: Imports a dimension with a new name and different generation type.
+**What it does:**
+- Loads a world from a file. You can give it a new name or type
 
-**Parameters**:
-
-- `<file>`: Name of the .wdn file in the exports directory
-- `<name>`: New name for the imported dimension
-- `<type>`: World generation type (`void`, `flat`, `normal`, `skyblock`)
-
-**Permission**: Level 4 (Admin)
-
-**Examples**:
-
+**Examples:**
 ```bash
+# Import a lobby backup file
 /wdn dimension import lobby_backup.wdn
-/wdn dimension import creative_template.wdn my_creative
-/wdn dimension import minigames_backup.wdn tournament_arena flat
+
+# Import a creative template and name it my_creative_dimension
+/wdn dimension import creative_template.wdn world_dimension_nexus:my_creative_dimension
+
+# Import a minigames backup and name it tournament_arena_dimension with flat terrain
+/wdn dimension import minigames_backup.wdn world_dimension_nexus:tournament_arena_dimension flat
+
+# Import a skyblock template with skyblock generation
+/wdn dimension import skyblock_template.wdn world_dimension_nexus:custom_skyblock skyblock
 ```
 
-### Dimension Removal
-
-#### Remove Dimension
+### Remove a World
 
 ```bash
 /wdn dimension remove <dimension_name>
 ```
 
-**Description**: Permanently removes a custom dimension. **This action cannot be undone!**
+**What it does:**
+- Deletes a world forever. **This cannot be undone!**
 
-**Parameters**:
+**Examples:**
+```bash
+# Remove an old test dimension
+/wdn dimension remove world_dimension_nexus:test_dimension
 
-- `<dimension_name>`: Name of the dimension to remove
+# Remove an unused creative dimension
+/wdn dimension remove world_dimension_nexus:old_creative
+```
 
-**Permission**: Level 4 (Admin)
-
-**⚠️ Warning**: Always export dimensions before removing them for backup purposes.
+**Tip:** Always export worlds before removing them!
 
 ## 💡 Usage Examples
 
 ### Basic Server Setup
 
 ```bash
-# Create main worlds
-/wdn dimension create lobby flat adventure
-/wdn dimension create creative void creative
-/wdn dimension create survival normal survival
+# Create a lobby dimension with flat terrain and adventure mode
+/wdn dimension create lobby_dimension flat adventure
 
-# Set spawn points
-/wdn dimension set spawnpoint lobby 0 65 0
-/wdn dimension set spawnpoint creative 0 64 0
+# Create a creative dimension with void terrain and creative mode
+/wdn dimension create creative_dimension void creative
 
-# Check dimension info
-/wdn dimension info lobby
+# Create a survival dimension with normal terrain and survival mode
+/wdn dimension create survival_dimension normal survival
+
+# Set the spawn point for the lobby dimension
+/wdn dimension set spawnpoint world_dimension_nexus:lobby_dimension 0 65 0
+
+# Set the spawn point for the creative dimension
+/wdn dimension set spawnpoint world_dimension_nexus:creative_dimension 0 64 0
+
+# Get information about the lobby dimension
+/wdn dimension info world_dimension_nexus:lobby_dimension
 ```
 
 ### Import/Export Workflow
 
 ```bash
-# Export for backup
-/wdn dimension export creative
-/wdn dimension export lobby
+# Export the creative dimension for backup
+/wdn dimension export world_dimension_nexus:creative_dimension
 
-# Import pre-built dimension
+# Export the lobby dimension for backup
+/wdn dimension export world_dimension_nexus:lobby_dimension
+
+# Import a lobby dimension from file
 /wdn dimension import lobby_dimension.wdn
-/wdn dimension import fishing_dimension.wdn water_world
 
-# Import with modifications
-/wdn dimension import template.wdn my_world flat
+# Import a water world dimension from file and name it water_world_dimension
+/wdn dimension import fishing_dimension.wdn world_dimension_nexus:water_world_dimension
+
+# Import a template and name it my_world_dimension with flat terrain
+/wdn dimension import template.wdn world_dimension_nexus:my_world_dimension flat
 ```
 
 ## ⚠️ Important Notes
 
-- **Naming rules**: Use only lowercase letters, numbers, underscore, and hyphen
-- **Unique names**: Each dimension must have a unique name
-- **Export location**: Files are saved in `world/exports/` directory
-- **Server restart**: Import operations may require server restart for full functionality
-- **Backup first**: Always export before making major changes or removing dimensions
+- Use only lowercase letters, numbers, underscore, and hyphen for names
+- Each world must have a unique name
+- Exported files are saved in `world/exports/`
+- Restart the server after importing for best results
+- Always export before removing worlds
+- The full dimension name includes the namespace (e.g., `world_dimension_nexus:lobby_dimension`)
 
 ## 🔗 Related Commands
 
-- [Teleport Commands](Commands-Teleport.md) - Moving between dimensions
-- [Auto-Teleport Commands](Commands-Auto-Teleport.md) - Automated dimension switching
-- [Import & Export Guide](Import-Export.md) - Detailed backup procedures
+- [Teleport Commands](Commands-Teleport.md) - Move between worlds
+- [Auto-Teleport Commands](Commands-Auto-Teleport.md) - Automatic world switching
+- [Import & Export Guide](Import-Export.md) - Backups and sharing

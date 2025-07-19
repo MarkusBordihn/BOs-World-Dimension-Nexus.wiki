@@ -1,7 +1,6 @@
 # 🏗️ Example: Setting Up a Creative World
 
-This step-by-step tutorial will guide you through creating a dedicated creative building world on
-your server.
+This step-by-step tutorial will guide you through creating a dedicated creative building world on your server.
 
 ## 🎯 What We'll Build
 
@@ -23,22 +22,21 @@ Before starting, ensure you have:
 
 ## 🚀 Step 1: Create the Creative Dimension
 
-First, let's create a new dimension specifically for creative building:
-
 ```bash
-/wdn dimension create creative void creative
+# Create a new creative dimension with void generation and creative mode
+/wdn dimension create creative_dimension void creative
 ```
 
 This command:
 
-- **Creates** a dimension named "creative"
+- **Creates** a dimension named "creative_dimension"
 - **Uses** void world generation (empty space)
 - **Sets** the default game mode to creative
 
 **Expected output:**
 
 ```
-Successfully created dimension 'creative' with void generation and creative mode.
+Successfully created dimension 'creative_dimension' with void generation and creative mode.
 ```
 
 ## 🏢 Step 2: Build a Spawn Platform
@@ -48,7 +46,8 @@ Since we're using void generation, we need to create a safe spawn area:
 1. **Teleport to the new dimension:**
 
 ```bash
-/wdn teleport dimension creative
+# Teleport to the creative dimension
+/wdn teleport dimension world_dimension_nexus:creative_dimension
 ```
 
 2. **You'll spawn in void** - don't panic! You're in creative mode.
@@ -69,7 +68,8 @@ Since we're using void generation, we need to create a safe spawn area:
 Once your platform is ready, set it as the official spawn point:
 
 ```bash
-/wdn dimension set spawnpoint creative ~ ~ ~
+# Set the spawn point to your current location in the creative dimension
+/wdn dimension set spawnpoint world_dimension_nexus:creative_dimension ~ ~ ~
 ```
 
 This uses your current location as the spawn point.
@@ -77,7 +77,7 @@ This uses your current location as the spawn point.
 **Expected output:**
 
 ```
-Set spawn point for dimension 'creative' to [0, 64, 0]
+Set spawn point for dimension 'world_dimension_nexus:creative_dimension' to [0, 64, 0]
 ```
 
 **💡 Pro Tip:** Stand in the center of your platform when setting the spawn point!
@@ -89,13 +89,15 @@ Let's verify everything works correctly:
 1. **Go back to overworld:**
 
 ```bash
+# Return to your previous location
 /wdn teleport back
 ```
 
 2. **Teleport to creative dimension again:**
 
 ```bash
-/wdn teleport dimension creative
+# Teleport to the creative dimension
+/wdn teleport dimension world_dimension_nexus:creative_dimension
 ```
 
 3. **Verify you spawn on your platform** in creative mode
@@ -103,7 +105,8 @@ Let's verify everything works correctly:
 4. **Test with another player** (if available):
 
 ```bash
-/wdn teleport dimension creative <playername>
+# Teleport another player to the creative dimension
+/wdn teleport dimension world_dimension_nexus:creative_dimension <playername>
 ```
 
 ## 🎯 Step 5: Add Access Rules (Optional)
@@ -113,19 +116,18 @@ Make the creative world more accessible with auto-teleport rules:
 ### Option A: Creative Access for Builders
 
 ```bash
-# Create a command for builders to easily access
-# (This would be done through command blocks or plugins)
+# Set up auto-teleport for creative building sessions
+/wdn autoteleport add once_per_server_join world_dimension_nexus:creative_dimension
 ```
 
 ### Option B: Death Recovery
 
 ```bash
 # Send players to creative world when they die (useful for testing)
-/wdn autoteleport add death creative
+/wdn autoteleport add on_death world_dimension_nexus:creative_dimension
 ```
 
-**⚠️ Note:** Be careful with death auto-teleport in creative worlds - consider if this fits your
-server's gameplay style.
+**⚠️ Note:** Be careful with death auto-teleport in creative worlds - consider if this fits your server's gameplay style.
 
 ## 🔧 Step 6: Advanced Configuration (Optional)
 
@@ -154,7 +156,7 @@ Consider organizing your creative world:
 
 - Check for inappropriate builds
 - Clean up unfinished structures (if server policy allows)
-- Backup the creative world: `/wdn dimension export creative`
+- Backup the creative world: `/wdn dimension export world_dimension_nexus:creative_dimension`
 
 **Monthly tasks:**
 
@@ -179,26 +181,26 @@ You can create multiple creative worlds for different purposes:
 
 ```bash
 # Modern city building
-/wdn dimension create modern_city flat creative
+/wdn dimension create modern_city_dimension flat creative
 
 # Medieval fantasy builds
-/wdn dimension create medieval void creative
+/wdn dimension create medieval_dimension void creative
 
 # Redstone testing area
-/wdn dimension create redstone flat creative
+/wdn dimension create redstone_dimension flat creative
 
 # Pixel art gallery
-/wdn dimension create pixelart void creative
+/wdn dimension create pixelart_dimension void creative
 ```
 
 ### Size-Specific Worlds
 
 ```bash
 # Small builds and testing
-/wdn dimension create small_builds void creative
+/wdn dimension create small_builds_dimension void creative
 
 # Massive projects
-/wdn dimension create mega_builds void creative
+/wdn dimension create mega_builds_dimension void creative
 ```
 
 ## 🚨 Troubleshooting Common Issues
@@ -259,7 +261,4 @@ Now that you have a basic creative world:
 - [📂 Import & Export](Import-Export.md) - Backing up your creative builds
 - [🔧 Configuration](Configuration.md) - Customizing behavior
 
----
-
-**💡 Pro Tip**: Start simple with one creative world, then expand based on your community's needs.
-The most successful creative servers grow organically based on player feedback!
+**💡 Pro Tip**: Start simple with one creative world, then expand based on your community's needs. The most successful creative servers grow organically based on player feedback!

@@ -1,7 +1,6 @@
 # 🌊 Example: Creating a Water Dimension
 
-This tutorial will guide you through setting up a beautiful water dimension perfect for fishing,
-underwater exploration, and aquatic adventures.
+This tutorial will guide you through setting up a beautiful water dimension perfect for fishing, underwater exploration, and aquatic adventures.
 
 ## 🎯 What We'll Build
 
@@ -18,9 +17,8 @@ underwater exploration, and aquatic adventures.
 
 ## 🚀 Quick Start: Import Pre-built Water Dimension
 
-The fastest way to get started is using our pre-built fishing dimension:
-
 ```bash
+# Import a pre-built fishing/water dimension for instant setup
 /wdn dimension import fishing_dimension.wdn
 ```
 
@@ -33,16 +31,13 @@ This imports a complete water dimension featuring:
 - **Beautiful coral reefs** and underwater landscapes
 
 **⚠️ Important Note:**
-After importing, terrain and basic structures are immediately available for testing. However, for
-full functionality including fish spawning, underwater mobs, and coral animations, a **complete
-server restart is required**. The hotloaded version is perfect for initial exploration.
+After importing, terrain and basic structures are immediately available for testing. However, for full functionality including fish spawning, underwater mobs, and coral animations, a **complete server restart is required**. The hotloaded version is perfect for initial exploration.
 
 ## 🔄 Testing the Water Dimension
 
-Test your new water dimension immediately:
-
 ```bash
-/wdn teleport dimension fishing
+# Teleport to the fishing/water dimension to explore and test
+/wdn teleport dimension world_dimension_nexus:fishing_dimension
 ```
 
 You'll spawn on a safe platform above water where you can:
@@ -53,10 +48,9 @@ You'll spawn on a safe platform above water where you can:
 
 ## 🎮 Configure Game Mode
 
-For water dimensions, survival mode works best:
-
 ```bash
-/wdn dimension set gametype fishing survival
+# Set the default game mode for the fishing dimension to survival
+/wdn dimension set gametype world_dimension_nexus:fishing_dimension survival
 ```
 
 **Why survival mode?**
@@ -67,12 +61,12 @@ For water dimensions, survival mode works best:
 
 ## 📍 Spawn Point Configuration (Optional)
 
-**Note:** The imported fishing dimension already has an optimally placed spawn point. You can adjust
-it if needed:
-
 ```bash
-/wdn dimension set spawnpoint fishing ~ ~ ~
+# Set the spawn point to your current location in the fishing dimension
+/wdn dimension set spawnpoint world_dimension_nexus:fishing_dimension ~ ~ ~
 ```
+
+**Note:** The imported fishing dimension already has an optimally placed spawn point. You can adjust it if needed.
 
 ## 🐟 Key Features
 
@@ -101,11 +95,9 @@ Once fully restarted, enjoy:
 
 ## 🏗️ Customization Options
 
-Expand the water dimension with additional features:
-
 ```bash
-# Switch to creative mode for building
-/wdn dimension set gametype fishing creative
+# Switch to creative mode for building and customizing
+/wdn dimension set gametype world_dimension_nexus:fishing_dimension creative
 ```
 
 **Recommended additions:**
@@ -117,14 +109,12 @@ Expand the water dimension with additional features:
 
 ## 🤖 Auto-Teleport Integration
 
-Connect your water dimension to your server ecosystem:
-
 ```bash
-# Players can escape to water dimension for relaxation
-/wdn autoteleport add on_fishing_tournament fishing
+# Automatically send players to the fishing dimension for tournaments
+/wdn autoteleport add once_per_day world_dimension_nexus:fishing_dimension
 
 # Peaceful respawn location (alternative to lobby)
-/wdn autoteleport add on_peaceful_death fishing
+/wdn autoteleport add on_death world_dimension_nexus:fishing_dimension
 ```
 
 ## 🏊 Essential Preparations
@@ -150,12 +140,12 @@ The dimension includes designated tournament zones:
 
 ```bash
 # Set up tournament-specific rules
-/wdn dimension set gametype fishing adventure
+/wdn dimension set gametype world_dimension_nexus:fishing_dimension adventure
 
 # Temporary fishing tournament mode
-/wdn autoteleport add on_first_join fishing
+/wdn autoteleport add once_per_server_join world_dimension_nexus:fishing_dimension
 # Run tournament
-/wdn autoteleport remove on_first_join
+/wdn autoteleport remove once_per_server_join
 ```
 
 ## 📋 Testing Checklist
@@ -175,23 +165,26 @@ The dimension includes designated tournament zones:
 
 ## 🌊 Advanced Features
 
-Create specialized water environments:
-
 ```bash
-# Arctic fishing dimension
-/wdn dimension create arctic_fishing normal survival
+# Arctic fishing dimension for cold biomes
+/wdn dimension create arctic_fishing_dimension normal survival
 
-# Tropical lagoon dimension
-/wdn dimension create tropical_lagoon normal survival
+# Tropical lagoon dimension for warm biomes
+/wdn dimension create tropical_lagoon_dimension normal survival
 ```
 
 ## 🎯 Success Metrics
 
 A great water dimension should:
+
 ✅ **Provide safe exploration** with emergency exits
+
 ✅ **Offer diverse fishing experiences** across different areas
+
 ✅ **Include stunning underwater visuals** and structures
+
 ✅ **Balance challenge and accessibility** for all players
+
 ✅ **Perform well** without lag from water rendering
 
 ## 🔗 Related Tutorials

@@ -1,7 +1,6 @@
 # 🚀 Teleport Commands
 
-This page provides a complete reference for all teleportation commands in World Dimension Nexus. All
-commands start with `/wdn teleport`.
+This page provides a complete reference for all teleportation commands in World Dimension Nexus. All commands start with `/wdn teleport`.
 
 ## 🔐 Permission Requirements
 
@@ -28,9 +27,17 @@ commands start with `/wdn teleport`.
 **Examples**:
 
 ```bash
-/wdn teleport dimension creative
-/wdn teleport dimension survival
-/wdn teleport dimension minecraft:nether
+# Teleport yourself to the creative dimension
+/wdn teleport dimension world_dimension_nexus:creative_dimension
+
+# Teleport yourself to the survival dimension
+/wdn teleport dimension world_dimension_nexus:survival_dimension
+
+# Teleport yourself to the nether dimension
+/wdn teleport dimension minecraft:the_nether
+
+# Teleport yourself to the end dimension
+/wdn teleport dimension minecraft:the_end
 ```
 
 **What happens**:
@@ -58,8 +65,14 @@ commands start with `/wdn teleport`.
 **Examples**:
 
 ```bash
-/wdn teleport dimension creative Steve
-/wdn teleport dimension lobby Alex
+# Teleport another player to the creative dimension
+/wdn teleport dimension world_dimension_nexus:creative_dimension Steve
+
+# Teleport another player to the lobby dimension
+/wdn teleport dimension world_dimension_nexus:lobby_dimension Alex
+
+# Teleport a player to the survival dimension
+/wdn teleport dimension world_dimension_nexus:survival_dimension Jordan
 ```
 
 **What happens**:
@@ -83,6 +96,7 @@ commands start with `/wdn teleport`.
 **Examples**:
 
 ```bash
+# Return to your previous location
 /wdn teleport back
 ```
 
@@ -109,8 +123,53 @@ commands start with `/wdn teleport`.
 **Examples**:
 
 ```bash
+# Return another player to their previous location
 /wdn teleport back Steve
+
+# Return another player to their previous location
 /wdn teleport back Alex
+```
+
+### Quick Access Commands
+
+#### Teleport to Overworld
+
+```bash
+/wdn teleport overworld
+/wdn teleport overworld <player>
+```
+
+**Description**: Quick teleport to the main overworld dimension.
+
+**Examples**:
+
+```bash
+# Teleport yourself to the overworld
+/wdn teleport overworld
+
+# Teleport another player to the overworld
+/wdn teleport overworld Casey
+```
+
+### Teleport History
+
+#### View Teleport History
+
+```bash
+/wdn teleport history
+/wdn teleport history <player>
+```
+
+**Description**: Shows recent teleportation history.
+
+**Examples**:
+
+```bash
+# View your own teleport history
+/wdn teleport history
+
+# View another player's teleport history (moderator only)
+/wdn teleport history Steve
 ```
 
 ## 🛡️ Safety Features
@@ -157,13 +216,13 @@ If the target location is unsafe, the system uses this priority order:
 
 ```bash
 # Go to creative world for building
-/wdn teleport dimension creative
+/wdn teleport dimension world_dimension_nexus:creative_dimension
 
 # Return to where you were
 /wdn teleport back
 
 # Check survival world
-/wdn teleport dimension survival
+/wdn teleport dimension world_dimension_nexus:survival_dimension
 
 # Back to creative
 /wdn teleport back
@@ -172,26 +231,29 @@ If the target location is unsafe, the system uses this priority order:
 ### Player Management
 
 ```bash
-# Bring a player to you
-/wdn teleport dimension creative Steve
+# Bring a player to the creative dimension
+/wdn teleport dimension world_dimension_nexus:creative_dimension Steve
 
 # Send them back
 /wdn teleport back Steve
 
 # Send multiple players to an event dimension
-/wdn teleport dimension events Alex
-/wdn teleport dimension events Jordan
-/wdn teleport dimension events Casey
+/wdn teleport dimension world_dimension_nexus:events_dimension Alex
+/wdn teleport dimension world_dimension_nexus:events_dimension Jordan
+/wdn teleport dimension world_dimension_nexus:events_dimension Casey
 ```
 
 ### Emergency Situations
 
 ```bash
 # Player stuck in void - teleport them to safety
-/wdn teleport dimension lobby StuckPlayer
+/wdn teleport dimension world_dimension_nexus:lobby_dimension StuckPlayer
 
 # Return player who teleported accidentally
 /wdn teleport back ConfusedPlayer
+
+# Quick escape to overworld
+/wdn teleport overworld
 ```
 
 ## 🎯 Best Practices
@@ -249,9 +311,6 @@ If the target location is unsafe, the system uses this priority order:
 
 ## 🔗 Related Commands
 
-- [`/wdn dimension list`](Commands-Dimension.md#list-all-dimensions) - See available teleport
-  destinations
-- [`/wdn dimension info <name>`](Commands-Dimension.md#get-dimension-information) - Check dimension
-  details before teleporting
-- [`/wdn dimension create <name>`](Commands-Dimension.md#create-basic-dimension) - Create new
-  teleport destinations
+- [`/wdn dimension list`](Commands-Dimension.md#see-all-worlds) - See available teleport destinations
+- [`/wdn dimension info <name>`](Commands-Dimension.md#get-world-information) - Check dimension details before teleporting
+- [`/wdn dimension create <name>`](Commands-Dimension.md#create-a-new-world) - Create new teleport destinations

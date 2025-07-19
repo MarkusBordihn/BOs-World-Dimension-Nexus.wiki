@@ -1,79 +1,111 @@
 # 🐛 Troubleshooting
 
-This guide helps you solve common issues with World Dimension Nexus.
+This guide helps you solve common problems with World Dimension Nexus. The tips below are written for everyone, including young players and people who are new to Minecraft servers.
 
-## 🚨 Common Issues
+## 🚨 Common Problems and Easy Solutions
 
 ### Command Not Found
 
-**❌ Problem**: `/wdn` command not recognized
+**❌ Problem:** You type a `/wdn` command, but nothing happens or you get an error.
 
-**✅ Solutions**:
+**✅ How to fix:**
 
-- **Check mod installation** - Verify mod file is in `mods` folder
-- **Check server logs** - Look for loading errors during startup
-- **Verify mod version** - Ensure Minecraft/NeoForge compatibility
-- **Restart server** - Some installations require restart
+1. **Check if the mod is installed:**
+   - Open your server folder and look for a file called `WorldDimensionNexus` in the `mods` folder.
+
+2. **Check the server log:**
+   - When you start the server, look for any error messages about missing mods.
+
+3. **Check your Minecraft version:**
+   - Make sure you are using the right version for your mod and server (for example, Fabric, NeoForge or Forge).
+
+4. **Restart the server:**
+   - Sometimes you need to restart after installing a new mod.
 
 ### Permission Errors
 
-**❌ Problem**: "You don't have permission" messages
+**❌ Problem:** You see "You don't have permission" when using a command.
 
-**✅ Solutions**:
+**✅ How to fix:**
 
-- **Grant operator status**: `/op <username>`
-- **Check permission levels**:
-    - Level 2: Teleportation and info
-    - Level 3: Dimension creation
-    - Level 4: Advanced features and removal
-- **Permission plugins** - Check for conflicts with other mods
+1. **Become an operator:**
+   - Type `/op <your_username>` in the server console or chat.
 
-### Dimension Creation Failures
+2. **Check your permission level:**
+   - Level 2: You can teleport and see info.
+   - Level 3: You can create new worlds (dimensions).
+   - Level 4: You can use advanced features and remove worlds.
 
-**❌ Problem**: Dimension creation fails
+3. **Check for permission plugins:**
+   - Some plugins can block commands. Ask your server admin if you are not sure.
 
-**✅ Solutions**:
+### Dimension Creation Fails
 
-- **Check naming rules** - Use lowercase letters, numbers, underscore, hyphen only
-- **Verify uniqueness** - Dimension names must be unique
-- **Check disk space** - Ensure sufficient storage available
-- **Server resources** - Verify adequate memory allocation
+**❌ Problem:** You try to create a new world, but it doesn't work.
 
-### Teleportation Issues
+**✅ How to fix:**
 
-**❌ Problem**: Players can't teleport or get stuck
+1. **Use simple names:**
+   - Only use lowercase letters, numbers, underscores, or hyphens. No spaces or special characters!
 
-**✅ Solutions**:
+2. **Make sure the name is unique:**
+   - Every world needs a different name. Use `/wdn dimension list` to see all existing worlds.
 
-- **Check spawn points** - Ensure valid spawn locations set
-- **Safety checks** - Verify teleport destination is safe
-- **Cooldown issues** - Wait for cooldown period to expire
-- **Check coordinates** - Ensure target location exists
+3. **Check disk space:**
+   - Your server needs enough free space to create new worlds.
+
+4. **Check server memory:**
+   - If your server is slow or has little memory, it may not create new worlds.
+
+### Teleportation Problems
+
+**❌ Problem:** You can't teleport, or you get stuck after teleporting.
+
+**✅ How to fix:**
+
+1. **Check the spawn point:**
+   - Make sure the world has a safe spawn location. Use `/wdn dimension set spawnpoint <name> <x> <y> <z>`.
+
+2. **Safety checks:**
+   - The mod tries to keep you safe, but make sure you are not teleporting into lava or the void.
+
+3. **Wait for cooldown:**
+   - Sometimes you need to wait a few seconds before teleporting again.
+
+4. **Check coordinates:**
+   - Make sure the place you want to teleport to actually exists.
 
 ### Import/Export Problems
 
-**❌ Problem**: Import fails or export doesn't work
+**❌ Problem:** You can't import or export worlds.
 
-**✅ Solutions**:
+**✅ How to fix:**
 
-- **File location** - Ensure files are in `world/exports/` directory
-- **File format** - Use only `.wdn` files for import
-- **File corruption** - Verify file integrity and size
-- **Restart required** - Full server restart needed after import
+1. **Check the file location:**
+   - All import/export files should be in the `world/exports/` folder.
+
+2. **Check the file format:**
+   - Only `.wdn` files can be imported.
+
+3. **Check the file for damage:**
+   - If the file is very small or missing, it may be broken. Try exporting again.
+
+4. **Restart the server:**
+   - After importing, restart the server to complete the process.
 
 ## 🔍 Diagnostic Steps
 
 ### Check Mod Status
 
 ```bash
-# Verify mod is loaded
+# Verify mod is loaded (this command may not exist)
 /wdn version
 
 # Check dimension list
 /wdn dimension list
 
 # Test basic functionality
-/wdn dimension info
+/wdn dimension info world_dimension_nexus:lobby_dimension
 ```
 
 ### Server Logs
@@ -122,15 +154,14 @@ Common log entries to look for:
 ### Debug Mode
 
 ```bash
-# Enable debug logging
+# Enable debug logging (if available)
 /wdn debug log true
 
-# Disable debug logging
+# Disable debug logging (if available)
 /wdn debug log false
 ```
 
-**Note:** Debug information is written to the server's debug.log file. Check the server logs
-directory for detailed output.
+**Note:** Debug information is written to the server's debug.log file. Check the server logs directory for detailed output.
 
 ### Check Available Commands
 
@@ -139,7 +170,7 @@ directory for detailed output.
 /wdn dimension list
 
 # Get dimension information
-/wdn dimension info [dimension_name]
+/wdn dimension info world_dimension_nexus:lobby_dimension
 
 # Check auto-teleport rules
 /wdn autoteleport list
@@ -179,8 +210,8 @@ directory for detailed output.
 
 ## 🔗 Related Resources
 
-- [Configuration Guide](Configuration) - Detailed config options
-- [Commands Overview](Commands-Overview) - Complete command reference
-- [Import & Export](Import-Export) - File management help
+- [Configuration Guide](Configuration.md) - Detailed config options
+- [Commands Overview](Commands-Overview.md) - Complete command reference
+- [Import & Export](Import-Export.md) - File management help
 
 Most issues can be resolved with a server restart and proper permissions!
