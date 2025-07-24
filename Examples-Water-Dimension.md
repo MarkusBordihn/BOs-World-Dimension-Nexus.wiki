@@ -1,6 +1,7 @@
 # 🌊 Example: Creating a Water Dimension
 
-This tutorial will guide you through setting up a beautiful water dimension perfect for fishing, underwater exploration, and aquatic adventures.
+This tutorial will guide you through setting up a beautiful water dimension perfect for fishing,
+underwater exploration, and aquatic adventures.
 
 ## 🎯 What We'll Build
 
@@ -31,7 +32,9 @@ This imports a complete water dimension featuring:
 - **Beautiful coral reefs** and underwater landscapes
 
 **⚠️ Important Note:**
-After importing, terrain and basic structures are immediately available for testing. However, for full functionality including fish spawning, underwater mobs, and coral animations, a **complete server restart is required**. The hotloaded version is perfect for initial exploration.
+After importing, terrain and basic structures are immediately available for testing. However, for
+full functionality including fish spawning, underwater mobs, and coral animations, a **complete
+server restart is required**. The hotloaded version is perfect for initial exploration.
 
 ## 🔄 Testing the Water Dimension
 
@@ -66,7 +69,8 @@ You'll spawn on a safe platform above water where you can:
 /wdn dimension set spawnpoint world_dimension_nexus:fishing_dimension ~ ~ ~
 ```
 
-**Note:** The imported fishing dimension already has an optimally placed spawn point. You can adjust it if needed.
+**Note:** The imported fishing dimension already has an optimally placed spawn point. You can adjust
+it if needed.
 
 ## 🐟 Key Features
 

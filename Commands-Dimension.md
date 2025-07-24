@@ -1,6 +1,8 @@
 # 🌍 Dimension Commands
 
-This page explains all commands for creating and managing worlds (dimensions) in World Dimension Nexus. The guide is written for everyone, including young players and people new to Minecraft servers.
+This page explains all commands for creating and managing worlds (dimensions) in World Dimension
+Nexus. The guide is written for everyone, including young players and people new to Minecraft
+servers.
 
 ## 🔐 Permission Requirements
 
@@ -17,6 +19,7 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Shows all available worlds on the server
 
 ### Get World Information
@@ -26,9 +29,11 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Shows details about a specific world
 
 **Examples:**
+
 ```bash
 # Get information about the lobby dimension
 /wdn dimension info world_dimension_nexus:lobby_dimension
@@ -46,11 +51,13 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **Parameters:**
+
 - `<name>`: Unique name (lowercase, numbers, underscore, hyphen)
 - `<type>`: World type (`void`, `flat`, `normal`, `skyblock`)
 - `<gametype>`: Game mode (`survival`, `creative`, `adventure`, `spectator`)
 
 **Examples:**
+
 ```bash
 # Create a creative dimension with void generation and creative mode
 /wdn dimension create creative_dimension void creative
@@ -72,9 +79,11 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Sets where players appear in the world
 
 **Examples:**
+
 ```bash
 # Set the spawn point for the lobby dimension
 /wdn dimension set spawnpoint world_dimension_nexus:lobby_dimension 0 65 0
@@ -93,9 +102,11 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Changes the default game mode for a world
 
 **Examples:**
+
 ```bash
 # Set the default game mode for the creative dimension
 /wdn dimension set gametype world_dimension_nexus:creative_dimension creative
@@ -114,9 +125,11 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Saves a world to a file for backup or sharing
 
 **Examples:**
+
 ```bash
 # Export the creative dimension for backup
 /wdn dimension export world_dimension_nexus:creative_dimension
@@ -137,9 +150,11 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Loads a world from a file. You can give it a new name or type
 
 **Examples:**
+
 ```bash
 # Import a lobby backup file
 /wdn dimension import lobby_backup.wdn
@@ -161,9 +176,11 @@ This page explains all commands for creating and managing worlds (dimensions) in
 ```
 
 **What it does:**
+
 - Deletes a world forever. **This cannot be undone!**
 
 **Examples:**
+
 ```bash
 # Remove an old test dimension
 /wdn dimension remove world_dimension_nexus:test_dimension

@@ -279,9 +279,6 @@ For developers:
 - [🌍 Dimension Management](Dimension-Management) - Creating and managing destinations
 - [🤖 Auto-Teleport System](Auto-Teleport-System) - Automated teleportation rules
 - [🏛️ Portal System](Portal-System) - Physical teleportation methods
-- [🔐 Permissions](Permissions.md) - Access control and security
-
----
 
 **💡 Pro Tip**: Use the back command frequently!
 It's one of the most useful features for quick navigation between your current work areas.

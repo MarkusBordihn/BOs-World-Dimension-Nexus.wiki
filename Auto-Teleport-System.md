@@ -1,10 +1,13 @@
 # 🤖 Auto-Teleport System
 
-The Auto-Teleport System lets you move players between worlds automatically, based on simple rules you set. This guide is written for everyone, including young players and people new to Minecraft servers.
+The Auto-Teleport System lets you move players between worlds automatically, based on simple rules
+you set. This guide is written for everyone, including young players and people new to Minecraft
+servers.
 
 ## 🎯 What is Auto-Teleport?
 
-Auto-teleport means players are moved to different worlds or places without typing commands. You set up rules, and the system does the rest!
+Auto-teleport means players are moved to different worlds or places without typing commands. You set
+up rules, and the system does the rest!
 
 ### Common Uses
 
@@ -70,6 +73,7 @@ Auto-teleport means players are moved to different worlds or places without typi
 ```
 
 Shows all your auto-teleport rules, including:
+
 - Trigger type
 - Target world
 - Coordinates (if set)
@@ -179,11 +183,13 @@ Shows all your auto-teleport rules, including:
 
 - Use your current position:
 
-  `/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension ~ ~ ~`  # Teleport to your current position
+  `/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension ~ ~ ~`  #
+  Teleport to your current position
 
 - Use specific coordinates:
 
-  `/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension 0 64 0`  # Teleport to a specific location
+  `/wdn autoteleport add once_per_server_join world_dimension_nexus:lobby_dimension 0 64 0`  #
+  Teleport to a specific location
 
 ## 💡 Tips
 

@@ -1,6 +1,7 @@
 # 🤖 Auto-Teleport Commands
 
-This page explains all auto-teleport commands in World Dimension Nexus. The guide is written for everyone, including young players and people new to Minecraft servers.
+This page explains all auto-teleport commands in World Dimension Nexus. The guide is written for
+everyone, including young players and people new to Minecraft servers.
 
 ## 🔐 Permission Requirements
 
@@ -16,14 +17,17 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - Moves players to a world or location when something happens (the trigger)
 
 **Parameters:**
+
 - `<trigger>`: When the teleport should happen (see list below)
 - `<dimension>`: Name of the world to send players to
 - `<x> <y> <z>`: (Optional) Exact coordinates to send players to
 
 **Examples:**
+
 ```bash
 # Send players to the lobby when they die
 /wdn autoteleport add on_death world_dimension_nexus:lobby_dimension
@@ -45,9 +49,11 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - Deletes the auto-teleport rule for the chosen trigger
 
 **Examples:**
+
 ```bash
 # Remove the death teleport rule
 /wdn autoteleport remove on_death
@@ -63,6 +69,7 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - Shows all current auto-teleport rules
 
 ### Clear All Auto-Teleport Rules
@@ -72,6 +79,7 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - Deletes all auto-teleport rules. Use with caution!
 
 ### Advanced Settings
@@ -83,9 +91,11 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - Updates the teleport location for an existing rule
 
 **Examples:**
+
 ```bash
 # Change the position for the death teleport rule
 /wdn autoteleport set position on_death 50 70 -25
@@ -101,9 +111,11 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - Adds a delay (0-60 seconds) before teleport happens
 
 **Examples:**
+
 ```bash
 # Add a 5 second countdown before teleporting on death
 /wdn autoteleport set countdown on_death 5
@@ -119,9 +131,11 @@ This page explains all auto-teleport commands in World Dimension Nexus. The guid
 ```
 
 **What it does:**
+
 - If true, moving cancels the teleport countdown
 
 **Examples:**
+
 ```bash
 # Cancel teleport if player moves before countdown ends
 /wdn autoteleport set movement_detection on_death true

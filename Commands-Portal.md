@@ -1,6 +1,7 @@
 # 🌀 Portal Commands
 
-This page explains all portal-related commands in World Dimension Nexus. The guide is written for everyone, including young players and people new to Minecraft servers.
+This page explains all portal-related commands in World Dimension Nexus. The guide is written for
+everyone, including young players and people new to Minecraft servers.
 
 ## 🔐 Permission Requirements
 
@@ -16,9 +17,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Shows all portals on the server with their IDs and locations
 
 **Examples:**
+
 ```bash
 # List all portals on the server
 /wdn portal list
@@ -31,9 +34,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Shows all portals in a specific dimension
 
 **Examples:**
+
 ```bash
 # List all portals in the lobby dimension
 /wdn portal list world_dimension_nexus:lobby_dimension
@@ -52,9 +57,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Shows detailed information about a portal at specific coordinates
 
 **Examples:**
+
 ```bash
 # Get info about a portal at coordinates 0, 64, 0
 /wdn portal info 0 64 0
@@ -72,19 +79,23 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Creates a new portal at your current location or specified coordinates
 
 **Portal Types:**
+
 - **`player`** - Standard player portal for personal use
 - **`world`** - World portal for connecting dimensions
 - **`unbound`** - Unbound portal that can be linked later
 - **`event`** - Event portal (requires moderator permissions)
 
 **Frame Colors:**
+
 - `white`, `orange`, `magenta`, `light_blue`, `yellow`, `lime`, `pink`, `gray`
 - `light_gray`, `cyan`, `purple`, `blue`, `brown`, `green`, `red`, `black`
 
 **Examples:**
+
 ```bash
 # Create a player portal with blue frame at your location
 /wdn portal create player blue
@@ -106,9 +117,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Links two portals together so players can travel between them
 
 **Examples:**
+
 ```bash
 # Link two portals using their UUIDs (get UUIDs from portal info)
 /wdn portal link abc12345-def6-7890-abcd-ef1234567890 fed09876-cba5-4321-fedc-ba0987654321
@@ -121,9 +134,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Removes all links from a portal at the specified coordinates
 
 **Examples:**
+
 ```bash
 # Unlink a portal at coordinates 0, 64, 0
 /wdn portal unlink 0 64 0
@@ -139,9 +154,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Completely removes a portal at the specified coordinates
 
 **Examples:**
+
 ```bash
 # Remove a portal at coordinates 0, 64, 0
 /wdn portal remove 0 64 0
@@ -158,9 +175,11 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 ```
 
 **What it does:**
+
 - Manually teleports yourself or another player through a portal
 
 **Examples:**
+
 ```bash
 # Teleport yourself through a portal at coordinates 0, 64, 0
 /wdn portal teleport 0 64 0
@@ -171,7 +190,8 @@ This page explains all portal-related commands in World Dimension Nexus. The gui
 
 ## 🎪 Event Portal Commands
 
-Event portals are special portals that require moderator permissions to create and manage. They use the `/wdn event_portal` command structure.
+Event portals are special portals that require moderator permissions to create and manage. They use
+the `/wdn event_portal` command structure.
 
 ### Create Event Portal
 
@@ -181,9 +201,11 @@ Event portals are special portals that require moderator permissions to create a
 ```
 
 **What it does:**
+
 - Creates a special event portal with both position and target specified
 
 **Examples:**
+
 ```bash
 # Create an event portal with blue frame at coordinates 0,64,0 that teleports to 100,65,200
 /wdn event_portal create blue 0 64 0 100 65 200
@@ -202,9 +224,11 @@ Event portals are special portals that require moderator permissions to create a
 ```
 
 **What it does:**
+
 - Shows all event portals on the server
 
 **Examples:**
+
 ```bash
 # List all event portals
 /wdn event_portal list
@@ -218,9 +242,11 @@ Event portals are special portals that require moderator permissions to create a
 ```
 
 **What it does:**
+
 - Changes where an event portal teleports players
 
 **Examples:**
+
 ```bash
 # Set target using portal UUID
 /wdn event_portal set target abc12345-def6-7890-abcd-ef1234567890 200 70 300
@@ -237,9 +263,11 @@ Event portals are special portals that require moderator permissions to create a
 ```
 
 **What it does:**
+
 - Shows detailed information about an event portal
 
 **Examples:**
+
 ```bash
 # Get info using portal UUID
 /wdn event_portal info abc12345-def6-7890-abcd-ef1234567890
@@ -256,9 +284,11 @@ Event portals are special portals that require moderator permissions to create a
 ```
 
 **What it does:**
+
 - Removes an event portal (portal blocks remain)
 
 **Examples:**
+
 ```bash
 # Remove using portal UUID
 /wdn event_portal remove abc12345-def6-7890-abcd-ef1234567890
@@ -275,9 +305,11 @@ Event portals are special portals that require moderator permissions to create a
 ```
 
 **What it does:**
+
 - Completely destroys an event portal including the physical blocks
 
 **Examples:**
+
 ```bash
 # Destroy using portal UUID
 /wdn event_portal destroy abc12345-def6-7890-abcd-ef1234567890
@@ -345,21 +377,25 @@ Event portals are special portals that require moderator permissions to create a
 ## 🎯 Portal Types Explained
 
 ### Player Portals
+
 - **Purpose**: Personal transportation for individual players
 - **Permissions**: Anyone can create
 - **Best for**: Small server setups, personal worlds
 
 ### World Portals
+
 - **Purpose**: Major connections between dimensions
 - **Permissions**: Anyone can create
 - **Best for**: Main server transportation network
 
 ### Unbound Portals
+
 - **Purpose**: Flexible portals that can be linked later
 - **Permissions**: Anyone can create
 - **Best for**: Complex portal networks, temporary connections
 
 ### Event Portals
+
 - **Purpose**: Special portals for events and competitions
 - **Permissions**: Moderators only
 - **Best for**: Tournaments, special events, controlled access
@@ -391,25 +427,30 @@ Event portals are special portals that require moderator permissions to create a
 ## 🚨 Common Issues & Solutions
 
 **"Portal not found"**
+
 - Check the coordinates are correct
 - Make sure you're in the right dimension
 - Verify the portal still exists with portal info commands
 
 **"Invalid portal type"**
+
 - Use only: `player`, `world`, `unbound`, or `event`
 - Check spelling and use lowercase
 
 **"Cannot create portal"**
+
 - Check you have the right permissions for the portal type
 - Make sure there's enough space at the coordinates
 - Verify the area isn't protected
 
 **"Portal link failed"**
+
 - Check both portal UUIDs are correct
 - Make sure both portals exist
 - Verify portals aren't already linked
 
 **"Portal is not an event portal"**
+
 - Make sure you're using event portal commands on actual event portals
 - Use regular portal commands for non-event portals
 

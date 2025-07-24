@@ -1,6 +1,7 @@
 # 🚀 Teleport Commands
 
-This page provides a complete reference for all teleportation commands in World Dimension Nexus. All commands start with `/wdn teleport`.
+This page provides a complete reference for all teleportation commands in World Dimension Nexus. All
+commands start with `/wdn teleport`.
 
 ## 🔐 Permission Requirements
 
@@ -311,6 +312,9 @@ If the target location is unsafe, the system uses this priority order:
 
 ## 🔗 Related Commands
 
-- [`/wdn dimension list`](Commands-Dimension.md#see-all-worlds) - See available teleport destinations
-- [`/wdn dimension info <name>`](Commands-Dimension.md#get-world-information) - Check dimension details before teleporting
-- [`/wdn dimension create <name>`](Commands-Dimension.md#create-a-new-world) - Create new teleport destinations
+- [`/wdn dimension list`](Commands-Dimension.md#see-all-worlds) - See available teleport
+  destinations
+- [`/wdn dimension info <name>`](Commands-Dimension.md#get-world-information) - Check dimension
+  details before teleporting
+- [`/wdn dimension create <name>`](Commands-Dimension.md#create-a-new-world) - Create new teleport
+  destinations

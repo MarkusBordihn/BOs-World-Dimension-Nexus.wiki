@@ -1,6 +1,7 @@
 # 🏗️ Example: Setting Up a Creative World
 
-This step-by-step tutorial will guide you through creating a dedicated creative building world on your server.
+This step-by-step tutorial will guide you through creating a dedicated creative building world on
+your server.
 
 ## 🎯 What We'll Build
 
@@ -45,10 +46,10 @@ Since we're using void generation, we need to create a safe spawn area:
 
 1. **Teleport to the new dimension:**
 
-```bash
-# Teleport to the creative dimension
-/wdn teleport dimension world_dimension_nexus:creative_dimension
-```
+   ```bash
+   # Teleport to the creative dimension
+   /wdn teleport dimension world_dimension_nexus:creative_dimension
+   ```
 
 2. **You'll spawn in void** - don't panic! You're in creative mode.
 
@@ -127,7 +128,8 @@ Make the creative world more accessible with auto-teleport rules:
 /wdn autoteleport add on_death world_dimension_nexus:creative_dimension
 ```
 
-**⚠️ Note:** Be careful with death auto-teleport in creative worlds - consider if this fits your server's gameplay style.
+**⚠️ Note:** Be careful with death auto-teleport in creative worlds - consider if this fits your
+server's gameplay style.
 
 ## 🔧 Step 6: Advanced Configuration (Optional)
 
@@ -261,4 +263,5 @@ Now that you have a basic creative world:
 - [📂 Import & Export](Import-Export.md) - Backing up your creative builds
 - [🔧 Configuration](Configuration.md) - Customizing behavior
 
-**💡 Pro Tip**: Start simple with one creative world, then expand based on your community's needs. The most successful creative servers grow organically based on player feedback!
+**💡 Pro Tip**: Start simple with one creative world, then expand based on your community's needs.
+The most successful creative servers grow organically based on player feedback!

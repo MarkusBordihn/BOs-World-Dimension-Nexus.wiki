@@ -409,4 +409,5 @@ Add interactive features to enhance player experience:
 - [Auto-Teleport System](Auto-Teleport-System.md) - Advanced automation rules
 - [Game Mode Management](Game-Mode-Management.md) - Optimize player experience
 
-Your lobby system is now complete and ready to welcome players to your multi-dimensional server! Remember to keep improving based on player feedback and server needs!
+Your lobby system is now complete and ready to welcome players to your multi-dimensional server!
+Remember to keep improving based on player feedback and server needs!

@@ -1,6 +1,7 @@
 # 🔧 Debug Commands
 
-This page explains debug commands in World Dimension Nexus for troubleshooting and development purposes. These commands are primarily for server administrators and developers.
+This page explains debug commands in World Dimension Nexus for troubleshooting and development
+purposes. These commands are primarily for server administrators and developers.
 
 ## 🔐 Permission Requirements
 
@@ -15,17 +16,20 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 ```
 
 **What it does:**
+
 - Enables detailed debug logging for troubleshooting
 - Logs are written to the `debug.log` file
 - Provides detailed information about mod operations
 
 **Examples:**
+
 ```bash
 # Enable debug logging to troubleshoot dimension issues
 /wdn debug log true
 ```
 
 **Expected output:**
+
 ```
 ► Enable debug for World Dimension Nexus, please check debug.log for the full output.
 > Use '/wdn debug log false' to disable the debug!
@@ -38,17 +42,20 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 ```
 
 **What it does:**
+
 - Disables debug logging
 - Stops writing detailed logs to reduce file size
 - Returns to normal logging level
 
 **Examples:**
+
 ```bash
 # Disable debug logging after troubleshooting
 /wdn debug log false
 ```
 
 **Expected output:**
+
 ```
 ■ Disable debug for World Dimension Nexus!
 > Please check the latest.log and/or debug.log for the full output.
@@ -78,6 +85,7 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 **Location:** `logs/debug.log`
 
 **Contains:**
+
 - Detailed mod operation logs
 - Error stack traces
 - Performance metrics
@@ -88,6 +96,7 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 **Location:** `logs/latest.log`
 
 **Contains:**
+
 - General server logs
 - Error messages
 - Startup information
@@ -121,6 +130,7 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 - `[DEBUG]` - Detailed technical information
 
 **Common debug entries:**
+
 ```
 [DEBUG] Creating dimension: world_dimension_nexus:test_dimension
 [DEBUG] Validating spawn point safety at [0, 64, 0]
@@ -211,11 +221,13 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 ### Command Not Working
 
 **Possible causes:**
+
 - Insufficient permissions (need level 3)
 - Mod not properly loaded
 - Server configuration issues
 
 **Solutions:**
+
 - Verify your permission level: `/op <username>`
 - Check mod is installed and loaded
 - Restart the server if needed
@@ -223,6 +235,7 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 ### Debug Logs Too Large
 
 **Management strategies:**
+
 - Disable debug when not needed
 - Archive old debug.log files
 - Clear logs before major debugging sessions
@@ -231,6 +244,7 @@ This page explains debug commands in World Dimension Nexus for troubleshooting a
 ### Can't Find Debug Information
 
 **Check these locations:**
+
 - `logs/debug.log` - Primary debug file
 - `logs/latest.log` - General server logs
 - Server console output - Real-time messages

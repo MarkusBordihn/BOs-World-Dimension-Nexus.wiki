@@ -1,6 +1,7 @@
 # 🐛 Troubleshooting
 
-This guide helps you solve common problems with World Dimension Nexus. The tips below are written for everyone, including young players and people who are new to Minecraft servers.
+This guide helps you solve common problems with World Dimension Nexus. The tips below are written
+for everyone, including young players and people who are new to Minecraft servers.
 
 ## 🚨 Common Problems and Easy Solutions
 
@@ -11,16 +12,17 @@ This guide helps you solve common problems with World Dimension Nexus. The tips 
 **✅ How to fix:**
 
 1. **Check if the mod is installed:**
-   - Open your server folder and look for a file called `WorldDimensionNexus` in the `mods` folder.
+    - Open your server folder and look for a file called `WorldDimensionNexus` in the `mods` folder.
 
 2. **Check the server log:**
-   - When you start the server, look for any error messages about missing mods.
+    - When you start the server, look for any error messages about missing mods.
 
 3. **Check your Minecraft version:**
-   - Make sure you are using the right version for your mod and server (for example, Fabric, NeoForge or Forge).
+    - Make sure you are using the right version for your mod and server (for example, Fabric,
+      NeoForge or Forge).
 
 4. **Restart the server:**
-   - Sometimes you need to restart after installing a new mod.
+    - Sometimes you need to restart after installing a new mod.
 
 ### Permission Errors
 
@@ -29,15 +31,15 @@ This guide helps you solve common problems with World Dimension Nexus. The tips 
 **✅ How to fix:**
 
 1. **Become an operator:**
-   - Type `/op <your_username>` in the server console or chat.
+    - Type `/op <your_username>` in the server console or chat.
 
 2. **Check your permission level:**
-   - Level 2: You can teleport and see info.
-   - Level 3: You can create new worlds (dimensions).
-   - Level 4: You can use advanced features and remove worlds.
+    - Level 2: You can teleport and see info.
+    - Level 3: You can create new worlds (dimensions).
+    - Level 4: You can use advanced features and remove worlds.
 
 3. **Check for permission plugins:**
-   - Some plugins can block commands. Ask your server admin if you are not sure.
+    - Some plugins can block commands. Ask your server admin if you are not sure.
 
 ### Dimension Creation Fails
 
@@ -46,16 +48,16 @@ This guide helps you solve common problems with World Dimension Nexus. The tips 
 **✅ How to fix:**
 
 1. **Use simple names:**
-   - Only use lowercase letters, numbers, underscores, or hyphens. No spaces or special characters!
+    - Only use lowercase letters, numbers, underscores, or hyphens. No spaces or special characters!
 
 2. **Make sure the name is unique:**
-   - Every world needs a different name. Use `/wdn dimension list` to see all existing worlds.
+    - Every world needs a different name. Use `/wdn dimension list` to see all existing worlds.
 
 3. **Check disk space:**
-   - Your server needs enough free space to create new worlds.
+    - Your server needs enough free space to create new worlds.
 
 4. **Check server memory:**
-   - If your server is slow or has little memory, it may not create new worlds.
+    - If your server is slow or has little memory, it may not create new worlds.
 
 ### Teleportation Problems
 
@@ -64,16 +66,17 @@ This guide helps you solve common problems with World Dimension Nexus. The tips 
 **✅ How to fix:**
 
 1. **Check the spawn point:**
-   - Make sure the world has a safe spawn location. Use `/wdn dimension set spawnpoint <name> <x> <y> <z>`.
+    - Make sure the world has a safe spawn location. Use
+      `/wdn dimension set spawnpoint <name> <x> <y> <z>`.
 
 2. **Safety checks:**
-   - The mod tries to keep you safe, but make sure you are not teleporting into lava or the void.
+    - The mod tries to keep you safe, but make sure you are not teleporting into lava or the void.
 
 3. **Wait for cooldown:**
-   - Sometimes you need to wait a few seconds before teleporting again.
+    - Sometimes you need to wait a few seconds before teleporting again.
 
 4. **Check coordinates:**
-   - Make sure the place you want to teleport to actually exists.
+    - Make sure the place you want to teleport to actually exists.
 
 ### Import/Export Problems
 
@@ -82,16 +85,16 @@ This guide helps you solve common problems with World Dimension Nexus. The tips 
 **✅ How to fix:**
 
 1. **Check the file location:**
-   - All import/export files should be in the `world/exports/` folder.
+    - All import/export files should be in the `world/exports/` folder.
 
 2. **Check the file format:**
-   - Only `.wdn` files can be imported.
+    - Only `.wdn` files can be imported.
 
 3. **Check the file for damage:**
-   - If the file is very small or missing, it may be broken. Try exporting again.
+    - If the file is very small or missing, it may be broken. Try exporting again.
 
 4. **Restart the server:**
-   - After importing, restart the server to complete the process.
+    - After importing, restart the server to complete the process.
 
 ## 🔍 Diagnostic Steps
 
@@ -161,7 +164,8 @@ Common log entries to look for:
 /wdn debug log false
 ```
 
-**Note:** Debug information is written to the server's debug.log file. Check the server logs directory for detailed output.
+**Note:** Debug information is written to the server's debug.log file. Check the server logs
+directory for detailed output.
 
 ### Check Available Commands
 

@@ -1,6 +1,7 @@
 # 🎮 Example: Creating a Minigame Dimension
 
-This tutorial will guide you through creating a dedicated dimension for hosting minigames and events on your server.
+This tutorial will guide you through creating a dedicated dimension for hosting minigames and events
+on your server.
 
 ## 🎯 What We'll Build
 
@@ -24,7 +25,8 @@ By the end of this tutorial, you'll have:
 /wdn dimension create minigames_dimension flat adventure
 ```
 
-This creates a dimension with flat generation and adventure mode to prevent block breaking during games.
+This creates a dimension with flat generation and adventure mode to prevent block breaking during
+games.
 
 ## 🚀 Step 2: Design the Layout
 
@@ -184,7 +186,8 @@ Build a central hub with:
 
 ### Rotation Events
 
-Set up automated rotation between different game types using auto-teleport rules and scheduled commands.
+Set up automated rotation between different game types using auto-teleport rules and scheduled
+commands.
 
 ## 🎯 Success Tips
 
