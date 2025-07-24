@@ -21,23 +21,28 @@ commands start with `/wdn teleport`.
 
 **Parameters**:
 
-- `<dimension_name>`: Name of the target dimension
+- `<dimension_name>`: Full resource location of the target dimension (namespace:path format)
 
 **Permission**: Level 2 (Moderator)
+
+**💡 Tip**: Use Tab completion to see all available dimensions with their full namespaces.
 
 **Examples**:
 
 ```bash
-# Teleport yourself to the creative dimension
+# Teleport yourself to a custom creative dimension
 /wdn teleport dimension world_dimension_nexus:creative_dimension
 
-# Teleport yourself to the survival dimension
+# Teleport yourself to a custom survival dimension
 /wdn teleport dimension world_dimension_nexus:survival_dimension
 
-# Teleport yourself to the nether dimension
+# Teleport yourself to a custom lobby dimension
+/wdn teleport dimension world_dimension_nexus:lobby_dimension
+
+# Teleport yourself to Minecraft's nether dimension
 /wdn teleport dimension minecraft:the_nether
 
-# Teleport yourself to the end dimension
+# Teleport yourself to Minecraft's end dimension
 /wdn teleport dimension minecraft:the_end
 ```
 
@@ -58,7 +63,7 @@ commands start with `/wdn teleport`.
 
 **Parameters**:
 
-- `<dimension_name>`: Name of the target dimension
+- `<dimension_name>`: Full resource location of the target dimension (namespace:path format)
 - `<player>`: Username of the player to teleport
 
 **Permission**: Level 2 (Moderator)
@@ -66,14 +71,17 @@ commands start with `/wdn teleport`.
 **Examples**:
 
 ```bash
-# Teleport another player to the creative dimension
+# Teleport another player to a custom creative dimension
 /wdn teleport dimension world_dimension_nexus:creative_dimension Steve
 
-# Teleport another player to the lobby dimension
+# Teleport another player to a custom lobby dimension
 /wdn teleport dimension world_dimension_nexus:lobby_dimension Alex
 
-# Teleport a player to the survival dimension
+# Teleport a player to a custom survival dimension
 /wdn teleport dimension world_dimension_nexus:survival_dimension Jordan
+
+# Teleport a player to the vanilla overworld
+/wdn teleport dimension minecraft:overworld Casey
 ```
 
 **What happens**:
@@ -140,7 +148,7 @@ commands start with `/wdn teleport`.
 /wdn teleport overworld <player>
 ```
 
-**Description**: Quick teleport to the main overworld dimension.
+**Description**: Quick teleport to the main overworld dimension (minecraft:overworld).
 
 **Examples**:
 
@@ -171,6 +179,39 @@ commands start with `/wdn teleport`.
 
 # View another player's teleport history (moderator only)
 /wdn teleport history Steve
+```
+
+## 🎯 Dimension Name Format
+
+### Resource Location Format
+
+All dimension names must use the full **resource location** format: `namespace:path`
+
+**Examples of valid dimension names**:
+
+- `world_dimension_nexus:creative_dimension` - Custom creative world
+- `world_dimension_nexus:lobby_dimension` - Custom lobby
+- `world_dimension_nexus:survival_dimension` - Custom survival world
+- `minecraft:overworld` - Vanilla overworld
+- `minecraft:the_nether` - Vanilla nether
+- `minecraft:the_end` - Vanilla end
+
+**❌ Invalid examples** (these will NOT work):
+
+- `creative_dimension` (missing namespace)
+- `lobby_dimension` (missing namespace)
+- `survival_dimension` (missing namespace)
+
+### Finding Available Dimensions
+
+Use these commands to discover available dimensions:
+
+```bash
+# List all dimensions with their full names
+/wdn dimension list
+
+# Get detailed information about a specific dimension
+/wdn dimension info world_dimension_nexus:my_dimension
 ```
 
 ## 🛡️ Safety Features
@@ -268,7 +309,8 @@ If the target location is unsafe, the system uses this priority order:
 
 ### For Moderators
 
-- Confirm dimension name before teleporting players
+- Use Tab completion to avoid typos in dimension names
+- Always use the full namespace:path format for dimension names
 - Ask players before teleporting them (unless emergency)
 - Use `/wdn dimension list` to see available destinations
 - Remember that `/wdn teleport back` only works for the most recent teleport
@@ -286,13 +328,15 @@ If the target location is unsafe, the system uses this priority order:
 
 - Verify the dimension exists: `/wdn dimension list`
 - Check if dimension is properly loaded
-- Ensure dimension name is spelled correctly
+- Ensure you're using the full namespace:path format (e.g., `world_dimension_nexus:my_dimension`)
+- Use Tab completion to get the correct dimension name
 
 **"Dimension may not exist or be loaded"**
 
 - The dimension might not be created yet
 - Use `/wdn dimension create` to create missing dimensions
 - Check for typos in dimension names
+- Make sure you're including the full namespace (not just the dimension name)
 
 **"Player not found"**
 
@@ -300,21 +344,8 @@ If the target location is unsafe, the system uses this priority order:
 - Check spelling of the player's username
 - Player names are case-sensitive
 
-**"You don't have permission"**
+**"Invalid dimension name format"**
 
-- Contact your server administrator for moderator permissions
-- Verify you have at least Level 2 permissions
-
-**"No previous location to return to"**
-
-- Player hasn't teleported yet since joining the server
-- Teleport history may have been cleared by server restart (in some configurations)
-
-## 🔗 Related Commands
-
-- [`/wdn dimension list`](Commands-Dimension.md#see-all-worlds) - See available teleport
-  destinations
-- [`/wdn dimension info <name>`](Commands-Dimension.md#get-world-information) - Check dimension
-  details before teleporting
-- [`/wdn dimension create <name>`](Commands-Dimension.md#create-a-new-world) - Create new teleport
-  destinations
+- Use the full `namespace:path` format
+- Example: `world_dimension_nexus:lobby_dimension` instead of just `lobby_dimension`
+- Use Tab completion to see available options

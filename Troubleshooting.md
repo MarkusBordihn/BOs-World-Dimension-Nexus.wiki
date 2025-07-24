@@ -212,10 +212,4 @@ directory for detailed output.
 - **Command failures**: Check mod loading and permissions
 - **Performance issues**: Increase memory and optimize config
 
-## 🔗 Related Resources
-
-- [Configuration Guide](Configuration.md) - Detailed config options
-- [Commands Overview](Commands-Overview.md) - Complete command reference
-- [Import & Export](Import-Export.md) - File management help
-
 Most issues can be resolved with a server restart and proper permissions!

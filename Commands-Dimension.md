@@ -242,9 +242,3 @@ servers.
 - Restart the server after importing for best results
 - Always export before removing worlds
 - The full dimension name includes the namespace (e.g., `world_dimension_nexus:lobby_dimension`)
-
-## 🔗 Related Commands
-
-- [Teleport Commands](Commands-Teleport.md) - Move between worlds
-- [Auto-Teleport Commands](Commands-Auto-Teleport.md) - Automatic world switching
-- [Import & Export Guide](Import-Export.md) - Backups and sharing

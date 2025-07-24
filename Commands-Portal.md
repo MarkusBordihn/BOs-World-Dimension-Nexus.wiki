@@ -462,9 +462,3 @@ the `/wdn event_portal` command structure.
 - Event portals can be created with immediate targets
 - Removing a portal keeps the blocks, destroying removes everything
 - Players can walk through linked portals to teleport
-
-## 🔗 Related Commands
-
-- [Dimension Commands](Commands-Dimension.md) - Create destinations for portals
-- [Teleport Commands](Commands-Teleport.md) - Alternative transportation
-- [Debug Commands](Commands-Debug.md) - Troubleshoot portal issues

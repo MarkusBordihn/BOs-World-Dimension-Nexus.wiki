@@ -208,9 +208,3 @@ everyone, including young players and people new to Minecraft servers.
 - Movement detection stops teleport if you move during countdown
 - Maximum countdown is 60 seconds
 - You need teleport permissions for auto-teleport to work
-
-## 🔗 Related Commands
-
-- [Teleport Commands](Commands-Teleport.md) - Manual teleportation
-- [Dimension Commands](Commands-Dimension.md) - Managing worlds
-- [Auto-Teleport System](Auto-Teleport-System.md) - How auto-teleport works

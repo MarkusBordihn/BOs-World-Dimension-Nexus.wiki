@@ -136,4 +136,4 @@ The mod validates configuration on startup and replaces invalid values with defa
 - **Performance Tuning** - Memory and cache optimization
 
 For detailed configuration examples and troubleshooting, see
-the [Troubleshooting](Troubleshooting.md) guide.
+the [Troubleshooting](Troubleshooting) guide.

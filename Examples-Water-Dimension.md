@@ -190,11 +190,3 @@ A great water dimension should:
 ✅ **Balance challenge and accessibility** for all players
 
 ✅ **Perform well** without lag from water rendering
-
-## 🔗 Related Tutorials
-
-- [Building a Lobby System](Examples-Lobby-System.md) - Connect water dimension to main hub
-- [Auto-Teleport System](Auto-Teleport-System.md) - Set up fishing tournament automation
-- [Game Mode Management](Game-Mode-Management.md) - Optimize underwater gameplay
-
-Your water dimension is now ready to provide endless aquatic adventures!

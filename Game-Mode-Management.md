@@ -118,8 +118,3 @@ When players teleport between dimensions, their game mode automatically changes:
 - Normal behavior between creative/survival
 - Prevents creative items in survival mode
 - Use ender chests for important items
-
-## 🔗 Related Commands
-
-- [`/wdn dimension set gametype`](Commands-Dimension.md#set-default-game-mode)
-- [`/wdn dimension info`](Commands-Dimension.md#get-dimension-information)
