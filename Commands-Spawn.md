@@ -1,7 +1,7 @@
 # Spawn Commands
 
-The spawn command system allows you to control mob spawning behavior within custom dimensions. You
-can disable spawning entirely, manage allowed/denied entity lists, and configure spawner blocks.
+The spawn command system allows you to control mob spawning behavior within custom dimensions.
+You can disable spawning entirely, manage allowed/denied entity lists, and configure spawner blocks.
 
 ## Overview
 

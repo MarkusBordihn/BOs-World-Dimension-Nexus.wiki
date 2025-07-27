@@ -1,89 +1,101 @@
-# 🌐 World Dimension Nexus Wiki
+# 🌍 World Dimension Nexus Wiki
 
-![World Dimension Nexus][logo]
+![World Dimension Nexus](images/logo_header.png)
 
-Welcome to the **World Dimension Nexus** wiki!
-This comprehensive guide will help you understand and utilize all the powerful features of this
-serverside dimension management mod.
+Welcome to the World Dimension Nexus documentation! This mod allows you to create and manage
+multiple worlds (dimensions) on your Minecraft server with ease.
 
-## 📖 What is World Dimension Nexus?
+## 🚀 Getting Started
 
-World Dimension Nexus is the ultimate serverside tool for managing dimensions and worlds without
-requiring any client-side installation.
-It's designed specifically for Minecraft 1.21.1+ servers running on NeoForge, Forge, and Fabric.
+New to World Dimension Nexus? These guides will help you set up the mod and understand the basics.
+Start with the Quick Start Guide to get your first dimension running in just a few minutes.
 
-## ✨ Key Features
+- **[Quick Start Guide](Quick-Start)** - Get up and running in 5 minutes
+- **[Configuration](Configuration)** - Basic setup and settings
 
-- 🌍 **Multi-World Support** - Import and manage multiple dimensions
-- 🚀 **Cross-Dimensional Teleportation** - Seamless travel between worlds
-- 📁 **World Import/Export** - Easy dimension management and backup
-- ⚙️ **Fully Serverside** - Works with vanilla clients
-- 🎮 **Auto-Teleport System** - Automated player movement based on triggers
-- 🏛️ **Portal System** - Physical gateways between dimensions (planned)
+## 📋 Examples & Use Cases
 
-## 📚 Documentation Structure
+Learn from real-world examples! These guides show you exactly how to set up common server scenarios.
+Each example includes step-by-step instructions and explains why certain choices were made.
 
-### Getting Started
+- **[Creative World Setup](Examples-Creative-World)** - Perfect for building servers
+- **[Lobby System](Examples-Lobby-System)** - Create a central hub world
+- **[Minigame Dimensions](Examples-Minigame-Dimension)** - Isolated game worlds
+- **[Water Dimension](Examples-Water-Dimension)** - Specialized environment example
 
-- [⚡ Quick Start Guide](Quick-Start)
-- [🔧 Configuration](Configuration)
+## ⚙️ Core Features
 
-### Core Features
+Discover what World Dimension Nexus can do for your server. These features work together to give you
+complete control over multiple worlds and how players move between them.
 
-- [🌍 Dimension Management](Dimension-Management)
-- [🚀 Teleportation System](Teleportation-System)
-- [🏛️ Portal System](Portal-System)
-- [🤖 Auto-Teleport System](Auto-Teleport-System)
+### World Management
 
-### Commands Reference
+- **[Dimension Management](Dimension-Management)** - Create, delete, and configure worlds
+- **[Game Mode Management](Game-Mode-Management)** - Control player game modes per world
+- **[Import & Export](Import-Export)** - Backup and share your dimensions
 
-- [📋 All Commands Overview](Commands-Overview)
-- [🌍 Dimension Commands](Commands-Dimension)
-- [🚀 Teleport Commands](Commands-Teleport)
-- [🤖 Auto-Teleport Commands](Commands-Auto-Teleport)
-- [🏛️ Portal Commands](Commands-Portal)
-- [🔍 Debug Commands](Commands-Debug)
+### Player Movement
 
-### Advanced Topics
+- **[Teleportation System](Teleportation-System)** - Move players between worlds
+- **[Portal System](Portal-System)** - Create physical portals for travel
+- **[Auto-Teleport System](Auto-Teleport-System)** - Automatic player routing
 
-- [📂 Import & Export](Import-Export)
-- [🎮 Game Mode Management](Game-Mode-Management)
-- [🐛 Troubleshooting](Troubleshooting)
+## 🎯 Commands Reference
 
-### Examples & Tutorials
+All functionality in World Dimension Nexus is controlled through commands. This section covers every
+command available, organized by what they do. If you're looking for a specific command, start with
+the Commands Overview.
 
-- [🏗️ Creating a Creative World](Examples-Creative-World)
-- [🏠 Building a Lobby System](Examples-Lobby-System)
-- [🎮 Creating a Minigame Dimension](Examples-Minigame-Dimension)
-- [🌊 Creating a Water Dimension](Examples-Water-Dimension)
+For a complete overview of all available commands, see **[Commands Overview](Commands-Overview)**.
 
-## 🚀 Quick Links
+### Dimension Management
 
-### For New Users
+- **[Dimension Commands](Commands-Dimension)** - Create and manage worlds
+- **[Spawn Commands](Commands-Spawn)** - Control mob spawning in dimensions
+- **[Auto-Teleport Commands](Commands-Auto-Teleport)** - Automatic teleportation rules
 
-Start with the [Quick Start Guide](Quick-Start) to get up and running in minutes.
+### Portal System
 
-### For Server Administrators
+- **[Portal Commands](Commands-Portal)** - Portal creation and management
+- **[Event Portal Commands](Commands-Event-Portal)** - Special event portals
 
-Check out [Commands Overview](Commands-Overview) for all available commands and permissions.
+### Teleportation
 
-### For Builders
+- **[Teleport Commands](Commands-Teleport)** - Move players around
 
-Learn how to create amazing worlds with our [Examples & Tutorials](#examples--tutorials).
+### Troubleshooting
 
-**Need help?** Check the [Troubleshooting](Troubleshooting) guide or
-enable [Debug Commands](Commands-Debug) for detailed logging.
+- **[Debug Commands](Commands-Debug)** - Troubleshooting tools
 
-## 📦 Installation
+## 🔧 Advanced Topics
 
-The mod is available on:
+These topics are for server administrators who want to dive deeper into the mod's capabilities. They
+cover advanced features and technical details that go beyond basic usage.
 
-- **CurseForge** - Download and install through your mod manager
-- **Modrinth** - Alternative download platform
+- **[Portal System](Portal-System)** - In-depth portal mechanics
+- **[Auto-Teleport System](Auto-Teleport-System)** - Advanced teleportation rules
+- **[Import & Export](Import-Export)** - World backup and migration
 
-Simply add the mod to your server's `mods` folder - no client-side installation required!
+## ⚠️ Help & Support
 
-*This mod is created for
-the [NeoForged Serverside Summer Modjam 2025](https://neoforged.net/news/2025serversidesummer/).*
+Something not working as expected? Don't worry! The troubleshooting guide covers the most common
+issues and their solutions. Most problems can be solved quickly with the right information.
 
-[logo]: images/logo_header.png
+Having issues? Check here first:
+
+- **[Troubleshooting](Troubleshooting)** - Common problems and solutions
+
+## 💡 What can you do with World Dimension Nexus?
+
+Here are some popular ways servers use World Dimension Nexus to enhance their player experience:
+
+- **Creative Servers**: Separate building worlds for different projects
+- **Minigame Servers**: Isolated game arenas that don't interfere with each other
+- **Role-playing Servers**: Different worlds for different story locations
+- **Educational Servers**: Separate learning environments for different subjects
+- **Multi-purpose Servers**: Mix survival, creative, and adventure worlds
+
+---
+
+*Need help? Check the [Troubleshooting](Troubleshooting) page or start with
+our [Quick Start Guide](Quick-Start)!*

@@ -7,7 +7,8 @@ This page provides a complete reference of all available commands.
 
 Commands require different permission levels:
 
-- **Level 2** 🛡️ **Moderator**: Basic teleportation and info commands
+- **Level 0** 👥 **Player**: Basic warp management and teleportation
+- **Level 2** 🛡️ **Moderator**: Advanced teleportation, player management, and warp administration
 - **Level 3** ⚔️ **Gamemaster**: Dimension creation and management
 - **Level 4** 👑 **Admin**: Advanced features and dimension removal
 
@@ -199,13 +200,75 @@ Commands require different permission levels:
 ### Moving Between Worlds
 
 ```bash
+# Teleport to a dimension
 /wdn teleport dimension creative
-# Do some building...
-/wdn teleport dimension survival
-# Play survival...
+
+# Return to your previous location
 /wdn teleport back
-# Back to creative!
 ```
+
+## 📍 Warp Commands
+
+### Creating Warps
+
+```bash
+# Create a private warp at your current location
+/warp create private <name>
+/warp create private <name> <description>
+
+# Create a public warp at your current location
+/warp create public <name>
+/warp create public <name> <description>
+```
+
+*Required Permission: Level 0 (Player)*
+
+### Using Warps
+
+```bash
+# List and teleport to private warps
+/warp private
+/warp private <name>
+
+# List and teleport to public warps
+/warp public
+/warp public <name>
+
+# List all your warps
+/warp list
+
+# Get information about a warp
+/warp info <name>
+```
+
+*Required Permission: Level 0 (Player)*
+
+### Managing Warps
+
+```bash
+# Delete your own warp
+/warp delete <name>
+```
+
+*Required Permission: Level 0 (Player)*
+
+### Administrative Warp Commands
+
+```bash
+# Teleport another player to a warp
+/warp teleport <player> <warp_name>
+
+# List all warps of a specific player
+/warp admin list <player>
+
+# Delete a warp by UUID
+/warp admin delete <warp_uuid>
+
+# Clean up expired warps
+/warp admin cleanup
+```
+
+*Required Permission: Level 2 (Moderator)*
 
 ## ⚠️ Important Notes
 

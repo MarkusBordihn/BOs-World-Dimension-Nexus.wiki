@@ -1,174 +1,153 @@
-# ⚡ Quick Start Guide
+# 🚀 Quick Start Guide
 
-## 🎯 Your First 5 Minutes with World Dimension Nexus
+Welcome to World Dimension Nexus! This guide will get you up and running with your first custom
+dimensions in just a few minutes.
 
-This guide will get you up and running with the basic features in just a few minutes!
+## 📋 What You'll Learn
 
-## 🌍 Step 1: Check What's Available
+By the end of this guide, you'll have:
 
-First, let's see what dimensions currently exist on your server:
+- Created your first custom dimensions
+- Set up automatic player teleportation rules
+- Created portals for easy travel between worlds
+- A working multi-world setup for your server
 
+## ⚠️ Before You Start
+
+**Important:** Always test these commands on a backup or test world first! Never experiment with new
+commands on your main server without testing.
+
+**Requirements:**
+
+- World Dimension Nexus mod installed on your server
+- Server operator permissions (OP level)
+- A test world for experimenting
+
+## 🌍 Step 1: Creating Your First Dimensions
+
+Let's start by creating some example dimensions. We'll create a lobby world and a fishing world.
+
+### Import Pre-made Dimensions (Recommended)
+
+The easiest way to get started is with pre-made dimension files:
+
+```bash
+# Import ready-to-use dimensions
+/wdn dimension import lobby_dimension.wdn
+/wdn dimension import fishing_dimension.wdn
 ```
+
+**What happens:** These commands import complete dimension configurations with pre-built worlds.
+
+### Create a Custom Dimension (Alternative)
+
+If you prefer to create from scratch:
+
+```bash
+# Create a skyblock dimension
+/wdn dimension create my_skyblock skyblock
+```
+
+**Available presets:** `void`, `flat`, `normal`, `skyblock`
+
+### Check Your Dimensions
+
+```bash
+# See all your dimensions
 /wdn dimension list
 ```
 
-This shows all loaded dimensions, including vanilla ones (Overworld, Nether, End) and any custom
-dimensions.
+You should now see your new dimensions listed!
 
-## 🏗️ Step 2: Create Your First Custom Dimension
+## 🚀 Step 2: Setting Up Automatic Teleportation
 
-Let's create a simple creative world:
-
-```
-/wdn dimension create creative void creative
-```
-
-This command:
-
-- Creates a dimension named "creative"
-- Uses "void" world generation (empty world)
-- Sets game mode to "creative"
-
-### Available World Types:
-
-- `void` - Empty world with just air
-- `flat` - Flat world (like superflat)
-- `normal` - Standard overworld generation
-- `skyblock` - Skyblock-style generation
-
-## 🚀 Step 3: Travel to Your New Dimension
-
-Teleport to your newly created dimension:
-
-```
-/wdn teleport dimension creative
-```
-
-You'll be transported to the spawn point of your creative world!
-
-## 🏠 Step 4: Set a Better Spawn Point
-
-Once you're in the dimension, find a good location and set it as the spawn point:
-
-```
-/wdn dimension set spawnpoint creative ~ ~ ~
-```
-
-The `~ ~ ~` uses your current coordinates as the spawn point.
-
-## 🔄 Step 5: Go Back to Where You Came From
-
-Use the handy back teleport feature:
-
-```
-/wdn teleport back
-```
-
-This takes you back to your previous location before the teleport!
-
-## 🎮 Step 6: Set Up Auto-Teleport (Optional)
-
-Want players to automatically go to creative world when they die? Set up an auto-teleport rule:
-
-```
-/wdn autoteleport add death creative
-```
-
-Now whenever a player dies, they'll automatically be teleported to the creative dimension.
-
-## 📋 Quick Command Cheat Sheet
-
-Here are the most commonly used commands:
-
-### Dimension Management
+Now let's make players automatically go to the right places:
 
 ```bash
-# List all dimensions
-/wdn dimension list
+# Send new players to lobby when they first join
+/wdn autoteleport add always world_dimension_nexus:lobby_dimension
 
-# Create new dimension
-/wdn dimension create <name> [type] [gamemode]
+# Send players to fishing world when they die (optional)
+/wdn autoteleport add on_death world_dimension_nexus:fishing_dimension
 
-# Get dimension info
-/wdn dimension info <name>
-
-# Remove dimension (be careful!)
-/wdn dimension remove <name>
+# Check your rules
+/wdn autoteleport list
 ```
 
-### Teleportation
+**What this does:**
+
+- 🏠 New players automatically start in your lobby
+- 🎣 When players die, they go to the fishing world instead of respawning normally
+
+## 🚪 Step 3: Manual Teleportation
+
+Test moving between dimensions manually:
 
 ```bash
-# Teleport to dimension
-/wdn teleport dimension <name>
+# Go to your skyblock world
+/wdn teleport dimension world_dimension_nexus:my_skyblock
 
-# Teleport another player
-/wdn teleport dimension <name> <player>
+# Go to the lobby
+/wdn teleport dimension world_dimension_nexus:lobby_dimension
 
-# Go back to previous location
-/wdn teleport back
+# Go to the fishing world
+/wdn teleport dimension world_dimension_nexus:fishing_dimension
 ```
 
-### Configuration
+## 🏛️ Step 4: Creating Portals (Optional)
+
+Create physical portals that players can walk through:
 
 ```bash
-# Set spawn point
-/wdn dimension set spawnpoint <name> <x> <y> <z>
+# First, go to your lobby dimension
+/wdn teleport dimension world_dimension_nexus:lobby_dimension
 
-# Set game mode for dimension
-/wdn dimension set gametype <name> <gamemode>
+# Create a green portal at your current location
+/wdn portal create unbound green ~ ~ ~
+
+# Now go to the fishing dimension
+/wdn teleport dimension world_dimension_nexus:fishing_dimension
+
+# Create the matching portal there
+/wdn portal create unbound green ~ ~ ~
 ```
 
-## 🎯 Common Use Cases
+**Result:** Players can now walk through these green portals to travel between the lobby and fishing
+worlds!
 
-### Creative Building World
+## ✅ Test Your Setup
 
-```bash
-/wdn dimension create build void creative
-/wdn dimension set spawnpoint build ~ ~ ~
-```
+1. **Test Auto-teleport:** Have a new player join - they should appear in the lobby
+2. **Test Manual Teleport:** Use the `/wdn teleport` commands to move around
+3. **Test Portals:** Walk through your portals to travel between dimensions
 
-### Survival World
+## ⚠️ Important Notes
 
-```bash
-/wdn dimension create survival normal survival
-/wdn dimension set spawnpoint survival ~ ~ ~
-```
+- **Server Restart:** You may need to restart your server for dimensions to work fully with all
+  features
+- **Backup First:** Always backup your world before experimenting
+- **Test Server:** Use a test server to learn the commands before using on your main server
 
-### Minigame Arena
+## 🎉 Congratulations!
 
-```bash
-/wdn dimension create arena flat adventure
-/wdn dimension set spawnpoint arena ~ ~ ~
-```
+You now have a working multi-dimension server! Your players can:
 
-### Lobby/Hub World
+- Start in a dedicated lobby world
+- Travel between dimensions using commands or portals
+- Experience different world types and environments
 
-```bash
-/wdn dimension create lobby flat creative
-/wdn autoteleport add join lobby
-```
+## 🔗 What's Next?
 
-## 🔐 Permission Levels
+Now that you have the basics working, explore these guides:
 
-Different commands require different permission levels:
+- **[Configuration](Configuration)** - Customize settings and behavior
+- **[Examples](Examples-Lobby-System)** - See detailed server setups
+- **[Dimension Commands](Commands-Dimension)** - Learn all dimension management commands
+- **[Portal Commands](Commands-Portal)** - Advanced portal features
+- **[Auto-Teleport Commands](Commands-Auto-Teleport)** - More teleportation rules
 
-- **Level 2 (Moderator)**: Basic teleportation and dimension info
-- **Level 3 (Gamemaster)**: Create dimensions, set spawn points
-- **Level 4 (Admin)**: Remove dimensions, advanced configuration
+## 🆘 Need Help?
 
-## 🆘 Quick Troubleshooting
-
-**❌ "You don't have permission"**
-
-- Check your permission level with `/op <username>` or server permissions
-
-**❌ "Dimension not found"**
-
-- Use `/wdn dimension list` to see available dimensions
-- Check spelling of dimension names (case-sensitive)
-
-**❌ "Failed to create dimension"**
-
-- Ensure you have gamemaster permissions (level 3+)
-- Check if dimension name already exists
+- **Common Issues:** Check the [Troubleshooting](Troubleshooting) guide
+- **More Examples:** Browse the [Examples](Examples-Creative-World) section
+- **All Commands:** See the [Commands Overview](Commands-Overview)
